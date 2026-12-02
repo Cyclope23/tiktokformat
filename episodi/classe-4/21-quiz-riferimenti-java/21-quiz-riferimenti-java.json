@@ -1,0 +1,118 @@
+{
+ "id": "21-quiz-riferimenti-java",
+ "series": "Java in 30 secondi",
+ "class": "4D INF",
+ "filename": "Punto.java",
+ "files": [
+  {
+   "name": "Punto.java",
+   "code": "public class Punto {\n    private int x;\n\n    public Punto(int x) {\n        this.x = x;\n    }\n\n    public void sposta(int dx) {\n        x += dx;\n    }\n\n    public int getX() {\n        return x;\n    }\n}\n"
+  },
+  {
+   "name": "Main.java",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        Punto p = new Punto(1);\n        Punto q = p;\n        q.sposta(4);\n        q = new Punto(9);\n        q.sposta(1);\n        System.out.println(p.getX());\n    }\n}\n"
+  }
+ ],
+ "main_class": "Main",
+ "theme": {},
+ "viz_index": false,
+ "viz_title": "indovina  ·  output",
+ "hook": [
+  "Quiz in 10 secondi.",
+  "Due variabili, quanti oggetti?",
+  "Cosa stampa?"
+ ],
+ "steps": [
+  {
+   "after_line": 6,
+   "caption": "1 · Punto: un attributo x",
+   "highlight_lines": [
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "after_line": 10,
+   "caption": "2 · sposta() aggiunge dx a x",
+   "highlight_lines": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "after_line": 18,
+   "caption": "3 · p: un Punto con x = 1",
+   "viz": {
+    "op": "push",
+    "value": 1,
+    "name": "p"
+   },
+   "highlight_lines": [
+    18
+   ]
+  },
+  {
+   "after_line": 20,
+   "caption": "4 · q = p, poi q sposta di 4",
+   "viz": {
+    "op": "push",
+    "value": "?",
+    "name": "q"
+   },
+   "highlight_lines": [
+    19,
+    20
+   ]
+  },
+  {
+   "after_line": 22,
+   "caption": "5 · q = new Punto(9), poi +1",
+   "viz": {
+    "op": "label",
+    "text": "e p quanto vale?"
+   },
+   "highlight_lines": [
+    21,
+    22
+   ]
+  }
+ ],
+ "quiz": {
+  "question": "Cosa stampa? 1, 5 o 10?",
+  "seconds": 4
+ },
+ "run_caption": "Risposta: 5!",
+ "outro": {
+  "caption": "Il +4 vale anche per p. Poi q cambia oggetto",
+  "cta": "Segui per la serie Java"
+ },
+ "post": {
+  "caption": "Quiz: cosa stampa questo codice Java sui riferimenti? Rispondi nei commenti!",
+  "theory": [
+   "q = p: p e q indicano lo stesso Punto, quindi q.sposta(4) porta x a 5 anche per p.",
+   "q = new Punto(9) fa indicare a q un oggetto nuovo: p resta sul primo.",
+   "q.sposta(1) modifica solo il secondo oggetto (x = 10).",
+   "p.getX() stampa 5."
+  ],
+  "caption_en": "Quiz: what does this Java code about references print? Answer in the comments!",
+  "theory_en": [
+   "q = p: p and q refer to the same Punto, so q.sposta(4) brings x to 5 for p as well.",
+   "q = new Punto(9) makes q refer to a new object: p stays on the first one.",
+   "q.sposta(1) changes only the second object (x = 10).",
+   "p.getX() prints 5."
+  ],
+  "hashtags": [
+   "#java",
+   "#programmazione",
+   "#coding",
+   "#imparareacodare",
+   "#informatica",
+   "#scuola",
+   "#learnontiktok",
+   "#learntocode"
+  ]
+ }
+}

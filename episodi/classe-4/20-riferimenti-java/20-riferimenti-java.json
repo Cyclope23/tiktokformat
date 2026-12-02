@@ -1,0 +1,147 @@
+{
+ "id": "20-riferimenti-java",
+ "series": "Java in 30 secondi",
+ "class": "4D INF",
+ "filename": "Conto.java",
+ "files": [
+  {
+   "name": "Conto.java",
+   "code": "public class Conto {\n    private int saldo;\n\n    public Conto(int saldo) {\n        this.saldo = saldo;\n    }\n\n    public void versa(int x) {\n        saldo += x;\n    }\n\n    public int getSaldo() {\n        return saldo;\n    }\n}\n"
+  },
+  {
+   "name": "Main.java",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        Conto a = new Conto(100);\n        Conto b = a;\n        b.versa(50);\n        System.out.println(a.getSaldo());\n        System.out.println(a == b);\n    }\n}\n"
+  }
+ ],
+ "main_class": "Main",
+ "theme": {},
+ "viz_index": false,
+ "viz_title": "oggetto Conto  ·  saldo",
+ "hook": [
+  "Conto b = a;",
+  "Hai copiato il conto?",
+  "No: è lo stesso."
+ ],
+ "steps": [
+  {
+   "after_line": 6,
+   "caption": "1 · Conto: saldo e costruttore",
+   "highlight_lines": [
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "after_line": 14,
+   "caption": "2 · versa() e getSaldo()",
+   "highlight_lines": [
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "after_line": 18,
+   "caption": "3 · a indica un oggetto Conto",
+   "viz": {
+    "op": "init",
+    "values": [
+     100
+    ],
+    "names": [
+     "a"
+    ]
+   },
+   "highlight_lines": [
+    18
+   ]
+  },
+  {
+   "after_line": 19,
+   "caption": "4 · b = a copia il riferimento",
+   "viz": {
+    "op": "init",
+    "values": [
+     100
+    ],
+    "names": [
+     "a e b"
+    ]
+   },
+   "highlight_lines": [
+    19
+   ]
+  },
+  {
+   "after_line": 20,
+   "caption": "5 · Verso 50 tramite b",
+   "viz": {
+    "op": "set",
+    "index": 0,
+    "value": 150,
+    "label": "b.versa(50)"
+   },
+   "highlight_lines": [
+    20
+   ]
+  },
+  {
+   "after_line": 21,
+   "caption": "6 · Anche a vede 150",
+   "viz": {
+    "op": "label",
+    "text": "a.getSaldo() -> 150"
+   },
+   "highlight_lines": [
+    21
+   ]
+  },
+  {
+   "after_line": 22,
+   "caption": "7 · == confronta i riferimenti",
+   "viz": {
+    "op": "label",
+    "text": "a == b -> true"
+   },
+   "highlight_lines": [
+    22
+   ]
+  }
+ ],
+ "run_caption": "8 · Output: 150 e true",
+ "outro": {
+  "caption": "Prossimo episodio: quiz sui riferimenti",
+  "cta": "Segui per la serie Java"
+ },
+ "post": {
+  "caption": "Riferimenti in Java: b = a non copia l'oggetto, copia il riferimento.",
+  "theory": [
+   "Una variabile di tipo classe contiene un riferimento all'oggetto, non l'oggetto.",
+   "b = a copia il riferimento: a e b indicano lo stesso oggetto.",
+   "Una modifica fatta tramite b si vede anche da a.",
+   "== tra oggetti confronta i riferimenti: true solo se è lo stesso oggetto."
+  ],
+  "caption_en": "References in Java: b = a does not copy the object, it copies the reference.",
+  "theory_en": [
+   "A variable of a class type holds a reference to the object, not the object itself.",
+   "b = a copies the reference: a and b refer to the same object.",
+   "A change made through b is visible through a as well.",
+   "== between objects compares references: true only if it is the same object."
+  ],
+  "hashtags": [
+   "#java",
+   "#programmazione",
+   "#coding",
+   "#imparareacodare",
+   "#informatica",
+   "#scuola",
+   "#learnontiktok",
+   "#learntocode"
+  ]
+ }
+}

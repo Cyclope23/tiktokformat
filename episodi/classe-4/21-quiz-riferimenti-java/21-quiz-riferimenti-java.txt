@@ -1,0 +1,18 @@
+Quiz: cosa stampa questo codice Java sui riferimenti? Rispondi nei commenti!
+
+Richiamo teorico:
+- q = p: p e q indicano lo stesso Punto, quindi q.sposta(4) porta x a 5 anche per p.
+- q = new Punto(9) fa indicare a q un oggetto nuovo: p resta sul primo.
+- q.sposta(1) modifica solo il secondo oggetto (x = 10).
+- p.getX() stampa 5.
+
+English:
+Quiz: what does this Java code about references print? Answer in the comments!
+
+Theory recap:
+- q = p: p and q refer to the same Punto, so q.sposta(4) brings x to 5 for p as well.
+- q = new Punto(9) makes q refer to a new object: p stays on the first one.
+- q.sposta(1) changes only the second object (x = 10).
+- p.getX() prints 5.
+
+#java #programmazione #coding #imparareacodare #informatica #scuola #learnontiktok #learntocode

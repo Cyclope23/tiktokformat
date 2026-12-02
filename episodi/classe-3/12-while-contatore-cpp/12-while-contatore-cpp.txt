@@ -1,0 +1,18 @@
+Il ciclo while in C++: un conto alla rovescia con un contatore.
+
+Richiamo teorico:
+- while ripete il blocco finché la condizione è vera.
+- La condizione si controlla prima di ogni giro: se è subito falsa, il blocco non parte mai.
+- Dentro il ciclo il contatore deve cambiare (n--), altrimenti il ciclo non finisce.
+- Qui i giri sono 3: n vale 3, 2, 1; con n = 0 si esce.
+
+English:
+The while loop in C++: a countdown driven by a counter.
+
+Theory recap:
+- while repeats the block as long as the condition is true.
+- The condition is checked before every pass: if it is false at the start, the block never runs.
+- Inside the loop the counter must change (n--), otherwise the loop never ends.
+- Here there are 3 passes: n is 3, 2, 1; with n = 0 the loop exits.
+
+#cpp #programmazione #coding #imparareacodare #informatica #scuola #learnontiktok #learntocode

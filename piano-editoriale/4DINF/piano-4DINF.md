@@ -39,9 +39,9 @@ Tipo: **C** concetto, **I** indovina l'output, **E** trova l'errore, **S** sfida
 | C5 | C | toString | `println(c)` e `@Override` | fatto (08) |
 | C6 | C | Metodi di una classe | `versa()` e `preleva()` con controllo | fatto (15) |
 | C7 | C | La classe completa | `Persona`: private, costruttore, setter con controllo, toString | fatto (16) |
-| C8 | C | Riferimenti: due variabili, un oggetto | `b = a` e modifica visibile da entrambe | da fare |
-| C9 | I | Indovina l'output: riferimenti | Modifica tramite un alias | da fare |
-| C10 | C | Ereditarietà | `extends` e `super` | da fare |
+| C8 | C | Riferimenti: due variabili, un oggetto | `b = a` e modifica visibile da entrambe | fatto (20) |
+| C9 | I | Indovina l'output: riferimenti | Modifica tramite un alias | fatto (21) |
+| C10 | C | Ereditarietà | `extends` e `super` | fatto (22) |
 | C11 | C | Sottoclassi | `Studente` e `Docente` da `Persona` | da fare |
 | C12 | C | Polimorfismo | Array di `Animale`, `override` di `parla()` | da fare |
 | C13 | C | Le Stringhe | Immutabilità e oggetto `String` | da fare |

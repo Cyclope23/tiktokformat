@@ -33,7 +33,7 @@ A fine settimana 4 si confrontano visualizzazioni e completamento per fascia in 
 `ai_adoption.posizione` = "prima": gli episodi AI prodotti (episodi/ai-adoption/) occupano i primi slot liberi, prima di quelli di programmazione (decisione di Daniele, 2026-12-02). In calendario: classe "AI", codice filone.episodio (es. 3.1), formato "A". Programmati su Buffer (Notify Me): 3.1 gio 3/12 15:30, 3.4 ven 4/12 15:30, 3.5 sab 5/12 11:00. Il ritmo "1 AI ogni 3 giorni" per gli episodi AI ancora da produrre non e' implementato in pianifica.py.
 
 ## Coda Buffer al 2026-12-02
-10 post programmati su 10 (piano Free), tutti Notify Me: AI 3.1, 3.4, 3.5 (3-5/12), 3D 06-09 (6-9/12), 4D 01, 02, 09 (10-12/12). Ogni promemoria partito libera un posto: il prossimo da programmare e' il 4D 10 casting (dom 13/12 09:00).
+10 post programmati su 10 (piano Free), tutti Notify Me: AI 3.1, 3.4, 3.5 (3-5/12), 3D 06-09 (6-9/12), 4D 01, 02, 09 (10-12/12). Ogni promemoria partito libera un posto: il prossimo da programmare e' il 3D 10 switch e break (dom 13/12 09:00), poi 3D 11 (14/12) e 3D 12 (15/12); vedi calendario.csv.
 Comando: `python strumenti/buffer_pubblica.py --canale <id> --prossimi N --escludi <gia' in coda> --invia` (senza `--invia` e' un'anteprima).
 
 ## Distribuzione dei contenuti

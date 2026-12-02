@@ -1,0 +1,18 @@
+Quiz: cosa stampa questo switch in C++? Rispondi nei commenti!
+
+Richiamo teorico:
+- Con n = 2 l'esecuzione entra nel case 2 e stampa B.
+- Dopo B manca il break: si prosegue nel case 3 e si stampa anche C (fall-through).
+- Il break del case 3 ferma l'esecuzione: default non viene eseguito.
+- Regola pratica: ogni case finisce con break, salvo scelta voluta.
+
+English:
+Quiz: what does this C++ switch print? Answer in the comments!
+
+Theory recap:
+- With n = 2 execution enters case 2 and prints B.
+- After B there is no break: execution falls through into case 3 and prints C too.
+- The break in case 3 stops execution: default does not run.
+- Rule of thumb: end every case with break, unless the fall-through is intended.
+
+#cpp #programmazione #coding #imparareacodare #informatica #scuola #learnontiktok #learntocode

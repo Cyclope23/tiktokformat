@@ -1,0 +1,131 @@
+{
+  "id": "12-while-contatore-cpp",
+  "series": "C++ in 30 secondi",
+  "class": "3D INF",
+  "filename": "main.cpp",
+  "theme": {},
+  "viz_index": false,
+  "viz_title": "n  ·  valore a ogni giro",
+  "hook": [
+    "Conto alla rovescia: 3, 2, 1.",
+    "Scrivi tre cout?",
+    "Usa while."
+  ],
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        cout << n << \" \";\n        n--;\n    }\n    cout << \"Via!\";\n}\n",
+  "steps": [
+    {
+      "after_line": 5,
+      "caption": "1 · n parte da 3",
+      "viz": {
+        "op": "push",
+        "value": 3,
+        "name": "inizio"
+      },
+      "highlight_lines": [
+        5
+      ]
+    },
+    {
+      "after_line": 6,
+      "caption": "2 · Finché n > 0, ripeti",
+      "viz": {
+        "op": "label",
+        "text": "condizione: n > 0"
+      },
+      "highlight_lines": [
+        6
+      ]
+    },
+    {
+      "after_line": 7,
+      "caption": "3 · Stampa n",
+      "highlight_lines": [
+        7
+      ]
+    },
+    {
+      "after_line": 8,
+      "caption": "4 · n-- : n scende a 2",
+      "viz": {
+        "op": "push",
+        "value": 2,
+        "name": "giro 1"
+      },
+      "highlight_lines": [
+        8
+      ]
+    },
+    {
+      "after_line": 9,
+      "caption": "5 · Si torna su: 2, poi 1, poi 0",
+      "viz": {
+        "op": "init",
+        "values": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "names": [
+          "inizio",
+          "giro 1",
+          "giro 2",
+          "giro 3"
+        ]
+      },
+      "highlight_lines": [
+        6,
+        9
+      ]
+    },
+    {
+      "after_line": 10,
+      "caption": "6 · n = 0: si esce dal ciclo",
+      "viz": {
+        "op": "iterate",
+        "count": 4,
+        "labels": [
+          "3 > 0: vero",
+          "2 > 0: vero",
+          "1 > 0: vero",
+          "0 > 0: falso"
+        ]
+      },
+      "highlight_lines": [
+        6,
+        10
+      ]
+    }
+  ],
+  "run_caption": "7 · Output: 3 2 1 Via!",
+  "outro": {
+    "caption": "Prossimo episodio: il ciclo for",
+    "cta": "Segui per la serie C++"
+  },
+  "post": {
+    "caption": "Il ciclo while in C++: un conto alla rovescia con un contatore.",
+    "theory": [
+      "while ripete il blocco finché la condizione è vera.",
+      "La condizione si controlla prima di ogni giro: se è subito falsa, il blocco non parte mai.",
+      "Dentro il ciclo il contatore deve cambiare (n--), altrimenti il ciclo non finisce.",
+      "Qui i giri sono 3: n vale 3, 2, 1; con n = 0 si esce."
+    ],
+    "hashtags": [
+      "#cpp",
+      "#programmazione",
+      "#coding",
+      "#imparareacodare",
+      "#informatica",
+      "#scuola",
+      "#learnontiktok",
+      "#learntocode"
+    ],
+    "caption_en": "The while loop in C++: a countdown driven by a counter.",
+    "theory_en": [
+      "while repeats the block as long as the condition is true.",
+      "The condition is checked before every pass: if it is false at the start, the block never runs.",
+      "Inside the loop the counter must change (n--), otherwise the loop never ends.",
+      "Here there are 3 passes: n is 3, 2, 1; with n = 0 the loop exits."
+    ]
+  }
+}

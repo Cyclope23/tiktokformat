@@ -1,0 +1,121 @@
+{
+  "id": "10-switch-break-cpp",
+  "series": "C++ in 30 secondi",
+  "class": "3D INF",
+  "filename": "main.cpp",
+  "theme": {},
+  "viz_index": false,
+  "viz_title": "scelta  ·  confronto",
+  "hook": [
+    "Un menu con 3 voci.",
+    "Tre if uno dopo l'altro?",
+    "Usa switch."
+  ],
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int scelta = 2;\n    switch (scelta) {\n        case 1:\n            cout << \"Nuova partita\";\n            break;\n        case 2:\n            cout << \"Carica partita\";\n            break;\n        default:\n            cout << \"Scelta non valida\";\n    }\n}\n",
+  "steps": [
+    {
+      "after_line": 5,
+      "caption": "1 · scelta vale 2",
+      "viz": {
+        "op": "push",
+        "value": 2,
+        "name": "scelta"
+      },
+      "highlight_lines": [
+        5
+      ]
+    },
+    {
+      "after_line": 6,
+      "caption": "2 · switch guarda il valore",
+      "viz": {
+        "op": "label",
+        "text": "switch (scelta)"
+      },
+      "highlight_lines": [
+        6
+      ]
+    },
+    {
+      "after_line": 9,
+      "caption": "3 · case 1? No: si salta",
+      "viz": {
+        "op": "push",
+        "value": "no",
+        "name": "case 1"
+      },
+      "highlight_lines": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "after_line": 11,
+      "caption": "4 · case 2? Sì: entra qui",
+      "viz": {
+        "op": "push",
+        "value": "sì",
+        "name": "case 2"
+      },
+      "highlight_lines": [
+        10,
+        11
+      ]
+    },
+    {
+      "after_line": 12,
+      "caption": "5 · break: esce dallo switch",
+      "viz": {
+        "op": "label",
+        "text": "break: fuori"
+      },
+      "highlight_lines": [
+        12
+      ]
+    },
+    {
+      "after_line": 14,
+      "caption": "6 · default: gli altri valori",
+      "viz": {
+        "op": "label",
+        "text": "default = altrimenti"
+      },
+      "highlight_lines": [
+        13,
+        14
+      ]
+    }
+  ],
+  "run_caption": "7 · Stampa Carica partita",
+  "outro": {
+    "caption": "Prossimo episodio: switch senza break",
+    "cta": "Segui per la serie C++"
+  },
+  "post": {
+    "caption": "switch e break in C++: un menu a scelta multipla senza catene di if.",
+    "theory": [
+      "switch confronta una variabile intera (o char) con i valori dei case.",
+      "Si esegue il case uguale al valore; break fa uscire dallo switch.",
+      "default raccoglie tutti i valori non previsti dai case.",
+      "I case accettano solo costanti: per gli intervalli (>=, <) serve if / else if."
+    ],
+    "hashtags": [
+      "#cpp",
+      "#programmazione",
+      "#coding",
+      "#imparareacodare",
+      "#informatica",
+      "#scuola",
+      "#learnontiktok",
+      "#learntocode"
+    ],
+    "caption_en": "switch and break in C++: a multiple-choice menu without chains of ifs.",
+    "theory_en": [
+      "switch compares an integer (or char) variable with the case values.",
+      "The case equal to the value runs; break leaves the switch.",
+      "default catches every value not covered by a case.",
+      "Cases accept constants only: for ranges (>=, <) you need if / else if."
+    ]
+  }
+}

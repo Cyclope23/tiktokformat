@@ -1,0 +1,18 @@
+Ereditarietà in Java: extends e super, con Persona e Studente in file separati.
+
+Richiamo teorico:
+- class Studente extends Persona: la sottoclasse eredita attributi e metodi della superclasse.
+- super(nome) chiama il costruttore di Persona e deve essere la prima istruzione.
+- Gli attributi private di Persona non sono accessibili direttamente: si usa getNome().
+- Studente aggiunge ciò che gli è proprio: l'attributo classe e il suo toString().
+
+English:
+Inheritance in Java: extends and super, with Persona and Studente in separate files.
+
+Theory recap:
+- class Studente extends Persona: the subclass inherits the superclass's attributes and methods.
+- super(nome) calls Persona's constructor and must be the first statement.
+- Persona's private attributes are not directly accessible: use getNome().
+- Studente adds what is its own: the classe attribute and its toString().
+
+#java #programmazione #coding #imparareacodare #informatica #scuola #learnontiktok #learntocode

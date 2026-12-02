@@ -1,0 +1,91 @@
+{
+  "id": "11-quiz-switch-senza-break-cpp",
+  "series": "C++ in 30 secondi",
+  "class": "3D INF",
+  "filename": "main.cpp",
+  "theme": {},
+  "viz_index": false,
+  "viz_title": "indovina  ·  output",
+  "hook": [
+    "Quiz in 10 secondi.",
+    "Uno switch, un solo break.",
+    "Cosa stampa?"
+  ],
+  "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 2;\n    switch (n) {\n        case 1:\n            cout << \"A\";\n        case 2:\n            cout << \"B\";\n        case 3:\n            cout << \"C\";\n            break;\n        default:\n            cout << \"D\";\n    }\n}\n",
+  "steps": [
+    {
+      "after_line": 5,
+      "caption": "1 · n vale 2",
+      "viz": {
+        "op": "push",
+        "value": 2,
+        "name": "n"
+      },
+      "highlight_lines": [
+        5
+      ]
+    },
+    {
+      "after_line": 10,
+      "caption": "2 · Con 2 si entra nel case 2",
+      "viz": {
+        "op": "push",
+        "value": "B",
+        "name": "case 2"
+      },
+      "highlight_lines": [
+        9,
+        10
+      ]
+    },
+    {
+      "after_line": 13,
+      "caption": "3 · Occhio: dov'è il break?",
+      "viz": {
+        "op": "push",
+        "value": "?",
+        "name": "poi"
+      },
+      "highlight_lines": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "quiz": {
+    "question": "Cosa stampa? B, BC o BCD?",
+    "seconds": 3
+  },
+  "run_caption": "Risposta: BC!",
+  "outro": {
+    "caption": "Senza break si prosegue nel case dopo, fino al break",
+    "cta": "Segui per la serie C++"
+  },
+  "post": {
+    "caption": "Quiz: cosa stampa questo switch in C++? Rispondi nei commenti!",
+    "theory": [
+      "Con n = 2 l'esecuzione entra nel case 2 e stampa B.",
+      "Dopo B manca il break: si prosegue nel case 3 e si stampa anche C (fall-through).",
+      "Il break del case 3 ferma l'esecuzione: default non viene eseguito.",
+      "Regola pratica: ogni case finisce con break, salvo scelta voluta."
+    ],
+    "hashtags": [
+      "#cpp",
+      "#programmazione",
+      "#coding",
+      "#imparareacodare",
+      "#informatica",
+      "#scuola",
+      "#learnontiktok",
+      "#learntocode"
+    ],
+    "caption_en": "Quiz: what does this C++ switch print? Answer in the comments!",
+    "theory_en": [
+      "With n = 2 execution enters case 2 and prints B.",
+      "After B there is no break: execution falls through into case 3 and prints C too.",
+      "The break in case 3 stops execution: default does not run.",
+      "Rule of thumb: end every case with break, unless the fall-through is intended."
+    ]
+  }
+}

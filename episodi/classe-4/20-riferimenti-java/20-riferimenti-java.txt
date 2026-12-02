@@ -1,0 +1,18 @@
+Riferimenti in Java: b = a non copia l'oggetto, copia il riferimento.
+
+Richiamo teorico:
+- Una variabile di tipo classe contiene un riferimento all'oggetto, non l'oggetto.
+- b = a copia il riferimento: a e b indicano lo stesso oggetto.
+- Una modifica fatta tramite b si vede anche da a.
+- == tra oggetti confronta i riferimenti: true solo se è lo stesso oggetto.
+
+English:
+References in Java: b = a does not copy the object, it copies the reference.
+
+Theory recap:
+- A variable of a class type holds a reference to the object, not the object itself.
+- b = a copies the reference: a and b refer to the same object.
+- A change made through b is visible through a as well.
+- == between objects compares references: true only if it is the same object.
+
+#java #programmazione #coding #imparareacodare #informatica #scuola #learnontiktok #learntocode

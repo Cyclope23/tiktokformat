@@ -1,0 +1,18 @@
+switch e break in C++: un menu a scelta multipla senza catene di if.
+
+Richiamo teorico:
+- switch confronta una variabile intera (o char) con i valori dei case.
+- Si esegue il case uguale al valore; break fa uscire dallo switch.
+- default raccoglie tutti i valori non previsti dai case.
+- I case accettano solo costanti: per gli intervalli (>=, <) serve if / else if.
+
+English:
+switch and break in C++: a multiple-choice menu without chains of ifs.
+
+Theory recap:
+- switch compares an integer (or char) variable with the case values.
+- The case equal to the value runs; break leaves the switch.
+- default catches every value not covered by a case.
+- Cases accept constants only: for ranges (>=, <) you need if / else if.
+
+#cpp #programmazione #coding #imparareacodare #informatica #scuola #learnontiktok #learntocode

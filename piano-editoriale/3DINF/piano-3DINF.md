@@ -33,15 +33,15 @@ Tipo: **C** concetto, **I** indovina l'output, **E** trova l'errore, **S** sfida
 |---|------|--------|----------------|-------|
 | C1 | C | if / else | Voto sufficiente o no | fatto (08) |
 | C2 | C | else if a cascata | Fasce di voto | fatto (09) |
-| C3 | C | switch e break | Menu a scelta multipla | da fare |
-| C4 | I | Indovina l'output: switch senza break | Il fall-through | da fare |
+| C3 | C | switch e break | Menu a scelta multipla | fatto (10) |
+| C4 | I | Indovina l'output: switch senza break | Il fall-through | fatto (11) |
 | C5 | S | Sfida: massimo di tre numeri | Consegna, poi soluzione | da fare |
 
 **Blocco D - Ripetizione**
 
 | # | Tipo | Titolo | Esempio / idea | Stato |
 |---|------|--------|----------------|-------|
-| D1 | C | while (contatore) | Conto alla rovescia | da fare |
+| D1 | C | while (contatore) | Conto alla rovescia | fatto (12) |
 | D2 | C | for | Somma 1..4 | da rifare (versione precedente nello storico git, commit 9a4c1d9) |
 | D3 | C | do-while | Menu che si ripete almeno una volta | da fare |
 | D4 | C | Cicli annidati | Tabellina con righe e colonne | da fare |
