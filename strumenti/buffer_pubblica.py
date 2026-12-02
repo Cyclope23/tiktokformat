@@ -118,9 +118,11 @@ def episodi_pronti(args):
 
 
 def testo_post(r):
-    cl = r["classe"][0]
-    p = ROOT / f'episodi/classe-{cl}/{r["episodio"]}/{r["episodio"]}.txt'
-    return p.read_text(encoding="utf-8").strip()
+    ep = r["episodio"]                       # la cartella puo' essere classe-N oppure ai-adoption
+    trovati = sorted((ROOT / "episodi").glob(f"*/{ep}/{ep}.txt"))
+    if not trovati:
+        sys.exit(f"Descrizione non trovata per {ep} (episodi/*/{ep}/{ep}.txt)")
+    return trovati[0].read_text(encoding="utf-8").strip()
 
 
 MUT = """mutation($i: CreatePostInput!){ createPost(input:$i){

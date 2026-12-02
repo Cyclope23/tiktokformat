@@ -1,6 +1,6 @@
 # Piano di pubblicazione
 
-Ultimo aggiornamento: 2026-11-17. Fuso: Europe/Rome. Pubblicazione manuale (profilo personale):
+Ultimo aggiornamento: 2026-12-02. Fuso: Europe/Rome. Pubblicazione manuale (profilo personale):
 Daniele carica il video, sceglie la musica, incolla la descrizione dal `.txt`.
 
 ## Ritmo
@@ -24,7 +24,13 @@ Daniele carica il video, sceglie la musica, incolla la descrizione dal `.txt`.
 A fine settimana 4 si confrontano visualizzazioni e completamento per fascia in TikTok Studio e si tengono gli slot migliori.
 
 ## Date bloccate
-`pubblicazione.json` > `bloccati`: gli episodi gia' programmati su Buffer (01-05 della 3D) restano sulla loro data; pianifica.py assegna gli altri pronti agli slot liberi.
+`pubblicazione.json` > `bloccati`: gli episodi gia' programmati su Buffer restano sulla loro data; pianifica.py assegna gli altri pronti agli slot liberi.
+
+## Ripresa dopo slot saltati (2026-12-02)
+`riprendi_da` (ora 2026-12-03): gli slot precedenti non bloccati risultano "saltato" (28/11, 30/11, 1/12, 2/12: nessun post su Buffer) e gli episodi pronti ripartono da quella data. Se si saltano altri slot, spostare `riprendi_da` e rilanciare pianifica.py.
+
+## Serie AI Adoption
+`ai_adoption.posizione` = "prima": gli episodi AI prodotti (episodi/ai-adoption/) occupano i primi slot liberi, prima di quelli di programmazione (decisione di Daniele, 2026-12-02). In calendario: classe "AI", codice filone.episodio (es. 3.1), formato "A". Programmati su Buffer (Notify Me): 3.1 gio 3/12 15:30, 3.4 ven 4/12 15:30, 3.5 sab 5/12 11:00. Il ritmo "1 AI ogni 3 giorni" per gli episodi AI ancora da produrre non e' implementato in pianifica.py.
 
 ## Distribuzione dei contenuti
 - Le classi ruotano slot dopo slot: 3D, 4D, 5D, 3D... Ogni classe ha 1 video a settimana.

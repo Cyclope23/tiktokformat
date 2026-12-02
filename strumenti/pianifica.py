@@ -6,7 +6,12 @@ Legge piano-editoriale/pubblicazione.json e piano-editoriale/<classe>/piano-<cla
 Le classi ruotano slot dopo slot (3D, 4D, 5D, ...). Di ogni classe si prende il prossimo episodio
 del piano NON ancora fatto e con tutte le funzioni del renderer disponibili (config
 "funzioni_disponibili"); gli altri restano in coda e rientrano quando la funzione viene aggiunta.
-Gli episodi gia' fatti compaiono con stato "fatto" e non occupano slot.
+Gli episodi gia' prodotti occupano i primi slot liberi con stato "pronto".
+Opzioni in pubblicazione.json:
+  "bloccati":    data -> episodio gia' programmato su Buffer (resta su quella data)
+  "riprendi_da": data; gli slot precedenti non bloccati risultano "saltato" e i pronti ripartono da qui
+  "ai_adoption": {"posizione": "prima" | "dopo"} -> gli episodi AI Adoption prodotti (episodi/ai-adoption/)
+                 entrano in calendario prima o dopo gli altri pronti (classe "AI", formato "A")
 """
 import csv, json, re
 from datetime import date, datetime, timedelta
@@ -56,6 +61,39 @@ def leggi_piano(classe):
     return righe
 
 
+def cartella(classe):
+    """Cartella degli episodi dentro episodi/: classe-3, classe-4, ... oppure ai-adoption."""
+    return "ai-adoption" if classe == "AI" else f"classe-{classe[0]}"
+
+
+def leggi_ai():
+    """Episodi AI Adoption gia' prodotti: cartelle episodi/ai-adoption/f<filone>-<nn>-... con l'mp4.
+    Il titolo viene dalle tabelle dei filoni in piano-editoriale/ai-adoption/piano-ai-adoption.md."""
+    titoli, filone = {}, None
+    p = PE / "ai-adoption" / "piano-ai-adoption.md"
+    if p.exists():
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"## Filone (\d+)", ln)
+            if m:
+                filone = m.group(1)
+                continue
+            if ln.startswith("#"):
+                filone = None
+                continue
+            m = re.match(r"\|\s*(\d+)\s*\|\s*(.+?)\s*\|", ln)
+            if m and filone:
+                titoli[f"{filone}.{int(m.group(1))}"] = m.group(2)
+    righe = []
+    for d in sorted((ROOT / "episodi" / "ai-adoption").glob("f*-*")):
+        m = re.match(r"f(\d+)-(\d+)-", d.name)
+        if not m or not (d / f"{d.name}.mp4").exists():
+            continue
+        cod = f"{m.group(1)}.{int(m.group(2))}"
+        righe.append(dict(classe="AI", codice=cod, tipo="A", titolo=titoli.get(cod, d.name),
+                          fatto=True, episodio=d.name, req=[]))
+    return righe
+
+
 def slot_con_varianti(cfg, settimana, giorno, ora):
     for v in cfg.get("slot_di_prova", []):
         if v["settimana"] == settimana and v["da"] == f"{giorno} {ora}":
@@ -74,7 +112,11 @@ def main():
     attive = [c for c in cfg["classi"]
               if any(set(r["req"]) <= disp for r in code[c])]
     pronti = list(done)   # gia' prodotti: vanno per primi
-    bloccati = {}                       # data -> episodio gia' programmato altrove (Buffer): resta su quella data
+    pos_ai = cfg.get("ai_adoption", {}).get("posizione")          # "prima" | "dopo" | assente (serie AI fuori calendario)
+    ai = leggi_ai() if pos_ai else []
+    pronti = ai + pronti if pos_ai == "prima" else pronti + ai
+    riprendi = date.fromisoformat(cfg["riprendi_da"]) if cfg.get("riprendi_da") else inizio
+    bloccati = {}                     # data -> episodio gia' programmato altrove (Buffer): resta su quella data
     for dt, nome in cfg.get("bloccati", {}).items():
         ep = next((r for r in pronti if r["episodio"] == nome), None)
         if ep:
@@ -92,6 +134,9 @@ def main():
             if ep:
                 rows.append([d.isoformat(), o, g, kind, w, ep["classe"], ep["codice"], ep["tipo"],
                              ep["titolo"], ep["episodio"], "pronto"])
+                continue
+            if d < riprendi:            # slot passato senza pubblicazione: non gli si assegna nulla
+                rows.append([d.isoformat(), o, g, kind, w, "", "", "", "(slot saltato: nessuna pubblicazione)", "", "saltato"])
                 continue
             if pronti:
                 ep = pronti.pop(0)
@@ -113,7 +158,7 @@ def main():
                          "", "da produrre" if ep else "libero"])
     RAW = "https://raw.githubusercontent.com/Cyclope23/tiktokformat/main/episodi"
     for r in rows:                      # r[9] = episodio, r[5] = classe (es. "3D")
-        r.append(f"{RAW}/classe-{r[5][0]}/{r[9]}/{r[9]}.mp4" if r[9] else "")
+        r.append(f"{RAW}/{cartella(r[5])}/{r[9]}/{r[9]}.mp4" if r[9] else "")
     out = PE / "calendario.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w_ = csv.writer(f)
@@ -121,7 +166,7 @@ def main():
                      "titolo", "episodio", "stato", "video_url"])
         w_.writerows(rows)
     print(f"{len(rows)} slot -> {out}")
-    print("Episodi gia' prodotti:", len(done), "| classi attive:", attive)
+    print("Episodi gia' prodotti:", len(done), "| AI Adoption:", len(ai), "| classi attive:", attive)
 
 
 if __name__ == "__main__":

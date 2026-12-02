@@ -61,6 +61,10 @@
     "E"
   ],
   "settimane": 30,
+  "riprendi_da": "2026-12-03",
+  "ai_adoption": {
+    "posizione": "prima"
+  },
   "bloccati": {
     "2026-11-19": "01-variabili-costanti-cpp",
     "2026-11-20": "04-classe-oggetto-java",
@@ -71,6 +75,9 @@
     "2026-11-25": "07-costruttore-java",
     "2026-11-26": "04-quiz-indovina-output-divisione-cpp",
     "2026-11-27": "08-tostring-java",
-    "2026-11-29": "05-errore-assegnamento-uguaglianza-cpp"
+    "2026-11-29": "05-errore-assegnamento-uguaglianza-cpp",
+    "2026-12-03": "f3-01-tutor-che-fa-domande",
+    "2026-12-04": "f3-04-simula-interrogazione",
+    "2026-12-05": "f3-05-copiato-vs-capito"
   }
 }
