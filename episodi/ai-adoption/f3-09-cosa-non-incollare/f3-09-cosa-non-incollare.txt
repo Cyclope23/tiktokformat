@@ -1,4 +1,4 @@
-Cosa non incollare nella chat: lo stesso errore Java chiesto con le credenziali vere e con i segnaposto. La diagnosi è identica (manca il driver JDBC): la password non serviva. Dati inventati, prova reale con Claude.
+Cosa non incollare nella chat: lo stesso errore Java chiesto con le credenziali in chiaro e con i segnaposto. La diagnosi è identica (manca il driver JDBC): la password non serviva. Dati inventati, prova reale con Claude.
 
 Richiamo teorico:
 - Prima di incollare togli password, chiavi API, token e dati di persone (nomi, email, voti): al loro posto segnaposto come <HOST>, <UTENTE>, <PASSWORD>.
@@ -7,7 +7,7 @@ Richiamo teorico:
 - Nel codice le credenziali non si scrivono: si leggono da variabili d'ambiente o da un file di configurazione fuori dal repository.
 
 English:
-What not to paste into the chat: the same Java error asked with real credentials and with placeholders. The diagnosis is identical (the JDBC driver is missing): the password was not needed. Invented data, real test with Claude.
+What not to paste into the chat: the same Java error asked with the credentials in plain text and with placeholders. The diagnosis is identical (the JDBC driver is missing): the password was not needed. Invented data, real test with Claude.
 
 Theory recap:
 - Before pasting, remove passwords, API keys, tokens and personal data (names, emails, grades): use placeholders such as <HOST>, <USER>, <PASSWORD>.
