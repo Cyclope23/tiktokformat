@@ -1,0 +1,18 @@
+Esempi nel prompt (few-shot): stesso commento per una funzione C++, con e senza due esempi dello stile voluto. Senza esempi l'AI sceglie uno stile suo; con due esempi copia il formato PRE / POST. Prova reale con Claude.
+
+Richiamo teorico:
+- Few-shot: metti nel prompt uno o due esempi dell'output che vuoi; l'AI ne copia formato e livello di dettaglio.
+- Descrivere uno stile a parole («breve», «formale») è vago; due esempi lo fissano senza ambiguità.
+- PRE = precondizione (cosa deve valere prima della chiamata), POST = postcondizione (cosa garantisce la funzione).
+- Per massimo: PRE v non vuoto, POST restituisce il valore più grande di v.
+
+English:
+Examples in the prompt (few-shot): the same comment for a C++ function, with and without two examples of the style you want. Without examples the AI picks its own style; with two examples it copies the PRE / POST format. Real test with Claude.
+
+Theory recap:
+- Few-shot: put one or two examples of the output you want in the prompt; the AI copies their format and level of detail.
+- Describing a style in words ("short", "formal") is vague; two examples pin it down.
+- PRE = precondition (what must hold before the call), POST = postcondition (what the function guarantees).
+- For massimo: PRE v is not empty, POST returns the largest value in v.
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #fewshot

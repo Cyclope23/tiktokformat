@@ -1,0 +1,18 @@
+«Spiegami la ricorsione» contro lo stesso prompt con il tuo livello e una funzione da tracciare. Nel primo caso arriva una definizione da manuale, nel secondo la traccia di fatt(4) chiamata per chiamata. Prova reale con Claude.
+
+Richiamo teorico:
+- Ricorsione: una funzione che richiama se stessa su un problema più piccolo, fino al caso base.
+- Il livello (terza, C++) dice all'AI che parole usare; la funzione da tracciare le dice cosa mostrare.
+- Traccia di fatt(4): 4 chiamate in discesa fino a fatt(1) = 1, poi i ritorni 2, 6, 24.
+- «Niente metafore» è un vincolo: toglie matrioske e specchi e lascia il codice.
+
+English:
+"Explain recursion" versus the same prompt with your level and a function to trace. The first gets a textbook definition, the second the trace of fatt(4) call by call. Real test with Claude.
+
+Theory recap:
+- Recursion: a function that calls itself on a smaller problem, down to the base case.
+- Your level (third year, C++) tells the AI which words to use; the function to trace tells it what to show.
+- Trace of fatt(4): 4 calls down to fatt(1) = 1, then the returns 2, 6, 24.
+- "No metaphors" is a constraint: it removes nesting dolls and mirrors and leaves the code.
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #ricorsione

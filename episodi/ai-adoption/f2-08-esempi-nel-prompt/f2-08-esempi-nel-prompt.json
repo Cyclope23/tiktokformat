@@ -1,0 +1,105 @@
+{
+  "id": "f2-08-esempi-nel-prompt",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni prompt; impostazione della chat: risposte molto concise (max 35 parole), testo semplice. La risposta al prompt con esempi è solo le due righe PRE / POST. Verificato con g++ 16.2 che la funzione commentata compila e che massimo({3, 9, -2}) = 9.",
+  "theme": {
+    "bubble_font": 28,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Vuoi i commenti in un certo stile.",
+    "L'AI non lo può indovinare.",
+    "Mostrale due esempi"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Con e senza esempi",
+      "heights": [
+        650,
+        650
+      ],
+      "panels": [
+        {
+          "title": "✗ Senza esempi",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Scrivi il commento da mettere sopra questa funzione C++:\nint massimo(const vector<int>& v);\nRestituisce il valore più grande; v non deve essere vuoto."
+            },
+            {
+              "role": "ai",
+              "text": "// Restituisce il valore più grande contenuto in v.\n// Precondizione: v non deve essere vuoto, altrimenti il comportamento è indefinito.\n// Parametro: v, vettore di interi passato per riferimento costante."
+            }
+          ],
+          "badge": {
+            "text": "✗ Stile a caso",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Con due esempi",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Scrivi il commento da mettere sopra questa funzione C++:\nint massimo(const vector<int>& v);\nRestituisce il valore più grande; v non deve essere vuoto.\n**Usa lo stile di questi due esempi:**\n// PRE: n >= 0\n// POST: restituisce n!\nint fatt(int n);\n// PRE: b != 0\n// POST: restituisce il resto di a / b\nint resto(int a, int b);"
+            },
+            {
+              "role": "ai",
+              "text": "// **PRE:** v non vuoto\n// **POST:** restituisce il valore più grande di v"
+            }
+          ],
+          "badge": {
+            "text": "✓ Stile copiato",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Un **esempio** vale più di dieci **aggettivi.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: stessa domanda, due chat",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Esempi nel prompt (few-shot): stesso commento per una funzione C++, con e senza due esempi dello stile voluto. Senza esempi l'AI sceglie uno stile suo; con due esempi copia il formato PRE / POST. Prova reale con Claude.",
+    "theory": [
+      "Few-shot: metti nel prompt uno o due esempi dell'output che vuoi; l'AI ne copia formato e livello di dettaglio.",
+      "Descrivere uno stile a parole («breve», «formale») è vago; due esempi lo fissano senza ambiguità.",
+      "PRE = precondizione (cosa deve valere prima della chiamata), POST = postcondizione (cosa garantisce la funzione).",
+      "Per massimo: PRE v non vuoto, POST restituisce il valore più grande di v."
+    ],
+    "caption_en": "Examples in the prompt (few-shot): the same comment for a C++ function, with and without two examples of the style you want. Without examples the AI picks its own style; with two examples it copies the PRE / POST format. Real test with Claude.",
+    "theory_en": [
+      "Few-shot: put one or two examples of the output you want in the prompt; the AI copies their format and level of detail.",
+      "Describing a style in words (\"short\", \"formal\") is vague; two examples pin it down.",
+      "PRE = precondition (what must hold before the call), POST = postcondition (what the function guarantees).",
+      "For massimo: PRE v is not empty, POST returns the largest value in v."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#fewshot"
+    ]
+  }
+}

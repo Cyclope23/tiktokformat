@@ -24,6 +24,8 @@ Formato: affermazione → prova → verdetto (VERO / FALSO / DIPENDE). Tutti gli
 | 5 | Qual è l'ultima versione? | Si chiede l'ultima versione stabile di Java o dello standard C++; confronto con il sito ufficiale | Ha un limite di conoscenza |
 | 6 | Eseguire a mente: AI contro compilatore | Programma con cicli annidati e overflow di int: la traccia dell'AI contro l'output reale | Il codice si esegue, non si crede |
 | 7 | La complessità è giusta? | Big-O di un doppio ciclo con uscita anticipata; verifica contando le operazioni | La complessità si misura, non si dà per buona |
+| 8 | L'AI ricorda tutto? | Regola data all'inizio della chat ("solo C++ senza librerie") e verifica dopo molti messaggi | La finestra di contesto è limitata: le regole si ripetono |
+| 9 | Stessa domanda, stessa risposta? | Lo stesso prompt in due chat nuove: due soluzioni dello stesso problema a confronto | Le risposte non sono deterministiche: una sola non basta |
 ## Filone 2: Prompt vs Prompt (Fase 1-2)
 Formato: schermo diviso, prompt pigro a sinistra, prompt ben fatto a destra, stesso compito. Tutti i compiti sono di programmazione e algoritmi.
 
@@ -36,6 +38,10 @@ Formato: schermo diviso, prompt pigro a sinistra, prompt ben fatto a destra, ste
 | 5 | Feedback su un algoritmo | Valutare, non riscrivere | "Dimmi 3 punti deboli, non correggere" |
 | 6 | Ruolo + Contesto + Formato | Generare casi di test per una funzione | La formula in tre parti applicata |
 | 7 | Prompt in due passi | Da pseudocodice a C++ | Prima il piano (top-down), poi il codice |
+| 8 | Esempi nel prompt (few-shot) | Commento di una funzione C++ nello stile del prof (PRE / POST), con e senza due esempi | Un esempio vale più di dieci aggettivi |
+| 9 | Fatti fare le domande | Classe Java per i prestiti della biblioteca: specifica ambigua | "Prima di scrivere, fammi le domande che ti servono" |
+| 10 | Delimitatori | Codice incollato in mezzo alla richiesta contro codice chiuso tra delimitatori | Istruzioni e dati separati |
+| 11 | Correggi, non ricominciare | Seconda richiesta mirata ("tieni tutto, cambia solo il ciclo") contro prompt riscritto da capo | Si itera sulla risposta, non si riparte da zero |
 ## Filone 3: Usa l'AI, non farti usare (Fase 2 - Usare)
 Formato: modo giusto contro modo sbagliato, con il risultato a confronto. Esempi di algoritmi e programmazione (C++, Java, SQL), mai banali.
 
@@ -49,6 +55,7 @@ Formato: modo giusto contro modo sbagliato, con il risultato a confronto. Esempi
 | 6 | Come dichiarare l'uso dell'AI | Riga di trasparenza per la relazione di un progetto (codice generato contro scritto) |
 | 7 | Mappa concettuale dagli appunti | Classi Java: gerarchia e polimorfismo, poi correzione a mano |
 | 8 | Il riassunto è fedele? | Riassunto di un testo sugli algoritmi di ordinamento: verifica delle complessità citate |
+| 9 | Cosa non incollare nella chat | Codice con credenziali del database e dati di persone: versione ripulita con segnaposto |
 
 ## Tipi di scena (formato "A", strumenti/render_chat.py)
 Un video è una sequenza di scene; ogni episodio sceglie quelle che servono. Scene disponibili: `chat` (chat singola), `versus` (due chat impilate, sbagliato/giusto, con badge), `rule` (regola finale). Da implementare: `cards` (quiz e flashcard con rivelazione), `textdiff` (testo originale e riassunto con evidenziazioni), `tree` (mappa concettuale che si costruisce), `note` (riga di trasparenza da copiare).
@@ -122,15 +129,19 @@ Gli episodi del filone 4 si possono mischiare ai video di programmazione già in
 - Ordine di produzione: 4.1 subito (renderer attuale), poi 2.1, 3.1 e 6.1/6.2 (serve il formato chat "A"), 1.1; il filone 5 per ultimo.
 
 ## Stato di produzione (aggiornato 2026-12-08)
-Prodotti 11 episodi su 44. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
+Prodotti 15 episodi su 51. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
 
 | Episodio | Cartella | Durata | Esito della prova |
 |----------|----------|--------|-------------------|
 | 1.2 "Sei sicuro?" | f1-02-sei-sicuro | 59,5 s | MCD con Euclide: l'AI difende il codice due volte (anche con "lo dice il prof") e mostra la traccia. Verdetto FALSO, con la nota che è una sola prova |
 | 1.3 La domanda orienta la risposta | f1-03-la-domanda-orienta | 43,7 s | Due domande speculari in due chat nuove ("quali vantaggi ha un array rispetto a un ArrayList?" e viceversa): due risposte con enfasi opposte, fatti compatibili. Verdetto VERO. Variante rispetto alla traccia del piano (ordinamento): la prova con premessa falsa sul bubble sort non ha funzionato (l'AI ha risposto "In realtà non lo è"), è annotata nel .json |
+| 1.9 Stessa domanda, stessa risposta? | f1-09-stessa-domanda-stessa-risposta | 40,2 s | Stesso prompt in due chat nuove ("inventa un esercizio sui cicli for"): due esercizi quasi identici, ma uno dice "da 1 a n" e l'altro "minori di N" (con n = 9: 3 6 9 somma 18 contro 3 6 somma 9). Con un prompt di solo codice (palindroma) le due chat hanno dato codice identico: verdetto DIPENDE (badge giallo, tono `warn`) |
 | 2.1 Spiegami questo errore | f2-01-spiegami-questo-errore | 59,5 s | Prompt pigro: cause generiche. Prompt completo (codice, errore, versione, tentativo): causa e correzione minima (`somma() const`) |
+| 2.2 Spiegami la ricorsione | f2-02-spiegami-la-ricorsione | 52,4 s | "Spiegami la ricorsione" -> definizione da manuale; con livello (terza, C++), funzione `fatt` e "traccia fatt(4), niente metafore" -> traccia chiamata per chiamata e ritorni 2, 6, 24 |
 | 2.6 Ruolo + Contesto + Formato | f2-06-ruolo-contesto-formato | 49,4 s | Casi di test per `mediaVoti`: prompt pigro -> elenco generico con il dubbio "5 o 6?"; prompt in tre parti -> 5 righe `input -> atteso`, tutte esatte (-1, -1, 5, 7, 9 verificati con g++) |
 | 2.7 Prompt in due passi | f2-07-prompt-in-due-passi | 55,4 s | Prima il piano top-down in 4 funzioni ("non scrivere codice"), due modifiche dello studente, poi solo `calcolaMedia` (verificata: 0, 7, 5.5). La traccia "da pseudocodice a C++" è diventata "dal problema al piano al codice" |
+| 2.8 Esempi nel prompt (few-shot) | f2-08-esempi-nel-prompt | 48,1 s | Commento per `int massimo(const vector<int>& v)`: senza esempi tre righe in stile libero; con due esempi PRE / POST l'AI risponde con le sole due righe `// PRE:` e `// POST:` |
+| 2.9 Fatti fare le domande | f2-09-fatti-fare-le-domande | 48,9 s | Classe Java `Prestito`: richiesta secca -> l'AI sceglie String per libro e utente e una scadenza sua; con "prima fammi le domande (max 3)" chiede dati, classi separate o stringhe, ritardo e multa |
 | 3.1 Il tutor che fa domande | f3-01-tutor-che-fa-domande | 58,9 s | prodotto il 2026-11-24 |
 | 3.4 Simula l'interrogazione | f3-04-simula-interrogazione | 57 s | prodotto il 2026-11-24 |
 | 3.5 Copiato vs capito | f3-05-copiato-vs-capito | 49,9 s | prodotto il 2026-11-24 |
@@ -140,9 +151,9 @@ Prodotti 11 episodi su 44. Tutti con scene `chat` / `versus` / `rule`, risposte 
 
 Come si registrano le risposte (dal 2026-12-08): ogni risposta è generata al momento da una chat nuova che riceve solo la conversazione mostrata nel video, con l'impostazione "risposte concise (max N parole), testo semplice"; l'impostazione e le verifiche sono nel campo `impostazioni` del .json. Per restare nei 60 s: risposte dell'AI di 35-40 parole, prompt con codice sotto le 90 parole, al massimo due giri.
 
-Ordine di uscita fissato in `pubblicazione.json` (`ai_adoption.ordine`), perché ogni outro annuncia l'episodio successivo: 1.2 -> 2.1 -> 4.1 -> 6.1 -> 6.2 -> 2.6 -> 2.7 -> 1.3 -> 2.2 (da produrre: l'outro di 1.3 annuncia "spiegami la ricorsione").
+Ordine di uscita fissato in `pubblicazione.json` (`ai_adoption.ordine`), perché ogni outro annuncia l'episodio successivo: 1.2 -> 2.1 -> 4.1 -> 6.1 -> 6.2 -> 2.6 -> 2.7 -> 1.3 -> 2.2 -> 2.8 -> 1.9 -> 2.9 -> 4.2 (da produrre: l'outro di 2.9 annuncia "la NullPointerException").
 
-Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 2.2 ricorsione (il prossimo, già annunciato), 2.3 code review, 2.5 feedback su un algoritmo, 4.2 NullPointerException, 4.3 off-by-one, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
+Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 4.2 NullPointerException (il prossimo, già annunciato), 2.10 delimitatori, 2.11 correggi non ricominciare, 1.8 l'AI ricorda tutto?, 3.9 cosa non incollare, 2.3 code review, 2.5 feedback su un algoritmo, 4.3 off-by-one, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
 
 ## Concetti chiave sull'AI: copertura del piano (verifica del 2026-12-08)
 Richiesta di Daniele: controllare che la serie tratti anche i concetti di base sull'uso dell'AI (es. come strutturare un prompt).
@@ -150,11 +161,11 @@ Richiesta di Daniele: controllare che la serie tratti anche i concetti di base s
 | Concetto | Dove nel piano | Stato |
 |----------|----------------|-------|
 | Struttura del prompt: ruolo, contesto, formato | 2.6 | prodotto |
-| Dare contesto (codice, errore, versione, tentativi) | 2.1, 2.2 | 2.1 prodotto |
+| Dare contesto (codice, errore, versione, livello) | 2.1, 2.2 | prodotti |
 | Vincoli e criteri nella richiesta | 2.3, 2.4, 2.5 | da produrre |
 | Scomporre: prima il piano, poi il codice | 2.7 | prodotto |
 | Ruolo e regole fisse (istruzione di sistema) | 3.1, 5.4 | 3.1 prodotto |
-| Esempi nel prompt (few-shot) | solo 5.6, in fondo alla serie | lacuna nel filone 2 |
+| Esempi nel prompt (few-shot) | 2.8 (nuovo), 5.6 | 2.8 prodotto |
 | Formato strutturato dell'output (JSON) | 5.3 | da produrre |
 | Allucinazioni (funzioni inventate, riassunti infedeli) | 1.1, 3.8 | da produrre |
 | Compiacenza ("Sei sicuro?") | 1.2 | prodotto |
@@ -163,14 +174,14 @@ Richiesta di Daniele: controllare che la serie tratti anche i concetti di base s
 | Limite di conoscenza | 1.5 | da produrre |
 | Verificare eseguendo e misurando | 1.6, 1.7, filone 4 | 4.1 prodotto |
 | Trasparenza sull'uso | 3.6 | da produrre |
-| Rischi e privacy | 5.7, in fondo alla serie | da anticipare |
-| Finestra di contesto (in una chat lunga le prime regole si perdono) | assente | lacuna |
-| Non determinismo (stesso prompt, risposte diverse) | assente | lacuna |
-| Far fare all'AI le domande di chiarimento prima di rispondere | assente | lacuna |
-| Delimitatori: separare istruzioni e codice/dati | assente | lacuna |
-| Iterare: correggere la risposta invece di ricominciare | solo implicito in 2.7 e 4.1 | lacuna |
+| Rischi e privacy | 3.9 (nuovo), 5.7 | da produrre |
+| Finestra di contesto (in una chat lunga le prime regole si perdono) | 1.8 (nuovo) | da produrre |
+| Non determinismo (stesso prompt, risposte diverse) | 1.9 (nuovo) | prodotto |
+| Far fare all'AI le domande di chiarimento prima di rispondere | 2.9 (nuovo) | prodotto |
+| Delimitatori: separare istruzioni e codice/dati | 2.10 (nuovo) | da produrre |
+| Iterare: correggere la risposta invece di ricominciare | 2.11 (nuovo) | da produrre |
 
-Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filoni 1 e 2); mancano sei concetti. Episodi proposti per chiuderli, DA VALIDARE (non ancora nelle tabelle dei filoni, tutti fattibili con le scene attuali):
+Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filoni 1 e 2); mancano sei concetti. Episodi proposti per chiuderli, APPROVATI da Daniele il 2026-12-08 e inseriti nelle tabelle dei filoni (totale 51 episodi), tutti fattibili con le scene attuali:
 - 2.8 Esempi nel prompt (few-shot): stessi commenti/nomi di variabile richiesti con e senza due esempi dello stile voluto; regola "un esempio vale dieci aggettivi".
 - 2.9 Fatti fare le domande: specifica ambigua (gestione prestiti di una biblioteca in Java) con e senza "prima di scrivere, fammi le domande che ti servono".
 - 2.10 Delimitatori: codice incollato in mezzo alla richiesta contro codice chiuso tra delimitatori con istruzioni separate.
@@ -180,8 +191,7 @@ Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filon
 - 3.9 Cosa non incollare nella chat: codice con credenziali del database e dati di persone, versione ripulita con segnaposto (anticipa 5.7).
 
 ## Da fare
-- Validare gli episodi proposti nella sezione "Concetti chiave sull'AI" (2.8-2.11, 1.8, 1.9, 3.9) e inserirli nelle tabelle dei filoni.
-- Produrre 2.2 (annunciato dall'outro di 1.3) prima del suo slot.
+- Produrre 4.2 (annunciato dall'outro di 2.9) prima del suo slot.
 - Scene `cards`, `textdiff`, `tree`, `note` in strumenti/render_chat.py (vedi sopra).
 - Ritmo "1 episodio AI ogni 3 giorni" in strumenti/pianifica.py: oggi gli episodi AI prodotti occupano i primi slot liberi di fila (`ai_adoption.posizione = "prima"`).
 - Filone 4.7 (SQL) dipende dal supporto SQLite del renderer.

@@ -72,7 +72,11 @@
       "f6-02-richiamo-attivo",
       "f2-06-ruolo-contesto-formato",
       "f2-07-prompt-in-due-passi",
-      "f1-03-la-domanda-orienta"
+      "f1-03-la-domanda-orienta",
+      "f2-02-spiegami-la-ricorsione",
+      "f2-08-esempi-nel-prompt",
+      "f1-09-stessa-domanda-stessa-risposta",
+      "f2-09-fatti-fare-le-domande"
     ]
   },
   "bloccati": {

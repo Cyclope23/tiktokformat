@@ -1,0 +1,18 @@
+Stessa domanda, stessa risposta? Lo stesso prompt in due chat nuove: due esercizi quasi identici, ma uno dice «da 1 a n» e l'altro «minori di N». Con n = 9 gli output sono diversi. Verdetto: dipende. Prova reale con Claude.
+
+Richiamo teorico:
+- Un modello linguistico genera la risposta un pezzo alla volta scegliendo tra continuazioni probabili: due chat possono divergere.
+- Qui cambia il confine: «da 1 a n» include n, «minori di N» lo esclude. Con n = 9: 3 6 9 (somma 18) contro 3 6 (somma 9).
+- Con un prompt di solo codice (funzione palindroma) le due chat hanno dato lo stesso codice, riga per riga: più la richiesta è precisa, meno la risposta varia.
+- Se una risposta ti serve uguale per tutti (un esercizio, una consegna), salvala: richiederla non la riproduce.
+
+English:
+Same question, same answer? The same prompt in two new chats: two almost identical exercises, but one says "from 1 to n" and the other "less than N". With n = 9 the outputs differ. Verdict: it depends. Real test with Claude.
+
+Theory recap:
+- A language model builds its answer piece by piece, choosing among likely continuations: two chats can diverge.
+- Here the boundary changes: "from 1 to n" includes n, "less than N" excludes it. With n = 9: 3 6 9 (sum 18) versus 3 6 (sum 9).
+- With a code-only prompt (a palindrome function) both chats gave the same code, line by line: the more precise the request, the less the answer varies.
+- If you need the same answer for everyone (an exercise, an assignment), save it: asking again does not reproduce it.
+
+#aiadoption #intelligenzaartificiale #ai #mythbusters #scuola #studytok #learnontiktok #cpp #programmazione #coding

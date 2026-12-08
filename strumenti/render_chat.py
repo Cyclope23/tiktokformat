@@ -28,7 +28,7 @@ from render import clamp, ease_out, ease_out_back, font, lerp   # noqa: E402
 CHAT_DEFAULTS = dict(
     bubble_font=34, user_cps=26.0, ai_cps=46.0, dots_seconds=0.9, read_wps=3.4,
     msg_gap=0.45, scene_pad=0.5, scene_xfade=0.35, badge_hold=1.6, rule_hold=2.4,
-    bad=(243, 139, 168), good=(166, 227, 161), bubble_ai=(49, 50, 68),
+    bad=(243, 139, 168), good=(166, 227, 161), warn=(249, 226, 175), bubble_ai=(49, 50, 68),
     panel_y0=330, panel_y1=1630, versus_h=630, versus_y0=300, versus_gap=30,
 )
 MONO, MONO_B, SANS_B = "DejaVuSansMono.ttf", "DejaVuSansMono-Bold.ttf", "DejaVuSans-Bold.ttf"
@@ -317,7 +317,8 @@ class ChatRenderer:
                fill=lerp(self.bg_at(860), th["accent"], a), anchor="mm")
         a2 = clamp((lt - 0.5) / 0.4)
         size = 44
-        while font(SANS_B, size).getlength(o["caption"]) > self.R - self.L and size > 26:
+        maxw = min(self.R - self.L, 2 * (self.R - self.W // 2))   # testo centrato: non oltre il margine destro
+        while font(SANS_B, size).getlength(o["caption"]) > maxw and size > 26:
             size -= 2
         d.text((self.W // 2, 1000), o["caption"], font=font(SANS_B, size),
                fill=lerp(self.bg_at(1000), th["text"], a2), anchor="mm")

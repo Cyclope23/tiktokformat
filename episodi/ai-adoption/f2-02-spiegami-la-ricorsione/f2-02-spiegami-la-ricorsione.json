@@ -1,0 +1,105 @@
+{
+  "id": "f2-02-spiegami-la-ricorsione",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni prompt; impostazione della chat: risposte molto concise (max 40 e 45 parole), testo semplice. Traccia verificata con g++ 16.2: fatt(1) = 1, fatt(2) = 2, fatt(3) = 6, fatt(4) = 24.",
+  "theme": {
+    "bubble_font": 27,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "«Spiegami la ricorsione».",
+    "Arriva una definizione.",
+    "Chiedi la traccia"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Ricorsione, due prompt",
+      "heights": [
+        490,
+        810
+      ],
+      "panels": [
+        {
+          "title": "✗ Prompt pigro",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Spiegami la ricorsione."
+            },
+            {
+              "role": "ai",
+              "text": "La ricorsione è quando una funzione **richiama se stessa** per risolvere un problema più piccolo. Servono un caso base, che ferma le chiamate, e un passo ricorsivo che si avvicina a esso. Esempio: il fattoriale, n! = n * (n-1)!, con 0! = 1."
+            }
+          ],
+          "badge": {
+            "text": "✗ Solo la definizione",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Livello + traccia",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Sono in **terza superiore** e studio C++. Spiegami la ricorsione su questa funzione:\nint fatt(int n) {\n  if (n <= 1) return 1;\n  return n * fatt(n - 1);\n}\n**Traccia fatt(4):** una riga per chiamata, poi i valori restituiti. Niente metafore."
+            },
+            {
+              "role": "ai",
+              "text": "fatt(4) chiama fatt(3), che chiama fatt(2), che chiama fatt(1).\nfatt(4): n=4, calcola 4 * fatt(3)\nfatt(3): n=3, calcola 3 * fatt(2)\nfatt(2): n=2, calcola 2 * fatt(1)\nfatt(1): n<=1, restituisce 1\n**Ritorni:** fatt(2)=2*1=2, fatt(3)=3*2=6, fatt(4)=4*6=24."
+            }
+          ],
+          "badge": {
+            "text": "✓ Traccia completa",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Di' il tuo **livello** e chiedi un **esempio** da tracciare."
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: esempi nel prompt",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "«Spiegami la ricorsione» contro lo stesso prompt con il tuo livello e una funzione da tracciare. Nel primo caso arriva una definizione da manuale, nel secondo la traccia di fatt(4) chiamata per chiamata. Prova reale con Claude.",
+    "theory": [
+      "Ricorsione: una funzione che richiama se stessa su un problema più piccolo, fino al caso base.",
+      "Il livello (terza, C++) dice all'AI che parole usare; la funzione da tracciare le dice cosa mostrare.",
+      "Traccia di fatt(4): 4 chiamate in discesa fino a fatt(1) = 1, poi i ritorni 2, 6, 24.",
+      "«Niente metafore» è un vincolo: toglie matrioske e specchi e lascia il codice."
+    ],
+    "caption_en": "\"Explain recursion\" versus the same prompt with your level and a function to trace. The first gets a textbook definition, the second the trace of fatt(4) call by call. Real test with Claude.",
+    "theory_en": [
+      "Recursion: a function that calls itself on a smaller problem, down to the base case.",
+      "Your level (third year, C++) tells the AI which words to use; the function to trace tells it what to show.",
+      "Trace of fatt(4): 4 calls down to fatt(1) = 1, then the returns 2, 6, 24.",
+      "\"No metaphors\" is a constraint: it removes nesting dolls and mirrors and leaves the code."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#ricorsione"
+    ]
+  }
+}

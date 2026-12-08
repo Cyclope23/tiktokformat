@@ -1,0 +1,105 @@
+{
+  "id": "f2-09-fatti-fare-le-domande",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni prompt, stessa impostazione per entrambe: risposte molto concise (max 30 parole o 7 righe di codice), testo semplice. Una prima registrazione con limite 40 parole / 9 righe dava risposte troppo lunghe per lo schermo ed è stata rifatta con il limite più stretto (stesso esito: classe con ipotesi contro tre domande). Le firme della prima risposta hanno il corpo vuoto { }: completate con i corpi e l'import di java.time.LocalDate compilano con JDK 21.",
+  "theme": {
+    "bubble_font": 28,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "«Scrivi la classe Prestito».",
+    "L'AI decide tutto da sola.",
+    "Falle fare le domande"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Chi decide i dettagli?",
+      "heights": [
+        700,
+        600
+      ],
+      "panels": [
+        {
+          "title": "✗ Richiesta secca",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Scrivi in Java la classe Prestito per la biblioteca della scuola: solo campi e firme dei metodi."
+            },
+            {
+              "role": "ai",
+              "text": "public class Prestito {\n    private String titoloLibro;\n    private String nomeUtente;\n    private LocalDate dataPrestito;\n    public Prestito(String titoloLibro, String nomeUtente, LocalDate dataPrestito) { }\n    public LocalDate getScadenza() { }\n}"
+            }
+          ],
+          "badge": {
+            "text": "✗ Ha deciso l'AI",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Prima le domande",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Scrivi in Java la classe Prestito per la biblioteca della scuola: solo campi e firme dei metodi. **Prima di scrivere, fammi le domande** che ti servono: al massimo 3."
+            },
+            {
+              "role": "ai",
+              "text": "Tre domande prima di scrivere: 1) Quali dati servono: libro, studente, date di prestito e restituzione? 2) Libro e studente sono **classi separate** o bastano **stringhe?** 3) Serve gestire il ritardo e la multa?"
+            }
+          ],
+          "badge": {
+            "text": "✓ Decidi tu",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Prima del **codice,** fatti fare le **domande.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: la NullPointerException",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Una richiesta vaga obbliga l'AI a decidere al posto tuo. Stessa classe Java (Prestito, biblioteca della scuola) con e senza «prima fammi le domande che ti servono»: nel secondo caso i dettagli li scegli tu. Prova reale con Claude.",
+    "theory": [
+      "Se la specifica è incompleta l'AI riempie i buchi con ipotesi: qui libro e utente come String e una scadenza calcolata con una durata scelta da lei.",
+      "«Prima di scrivere, fammi le domande che ti servono (max 3)» porta le ipotesi allo scoperto prima del codice.",
+      "Le tre domande sono scelte di progetto vere: quali dati, classi separate (Libro, Studente) o stringhe, ritardo e multa.",
+      "Nota sul codice: le firme hanno il corpo vuoto { }; getScadenza() va completato con un return, altrimenti non compila."
+    ],
+    "caption_en": "A vague request forces the AI to decide for you. The same Java class (Prestito, a school library loan) with and without \"first ask me the questions you need\": in the second case you choose the details. Real test with Claude.",
+    "theory_en": [
+      "When the spec is incomplete the AI fills the gaps with assumptions: here book and user as String and a due date computed with a duration it chose.",
+      "\"Before writing, ask me the questions you need (max 3)\" brings the assumptions out before the code.",
+      "The three questions are real design choices: which data, separate classes (Libro, Studente) or strings, late returns and fines.",
+      "Code note: the signatures have an empty body { }; getScadenza() needs a return to compile."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#java",
+      "#programmazione",
+      "#oop"
+    ]
+  }
+}

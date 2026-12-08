@@ -1,0 +1,99 @@
+{
+  "id": "f1-09-stessa-domanda-stessa-risposta",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "AI Mythbusters",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento: lo stesso prompt in due chat nuove; impostazione della chat: risposte molto concise, testo semplice. Verificato con g++ 16.2: con n = 9 il primo esercizio stampa 3 6 9 (somma 18), il secondo 3 6 (somma 9). Prova aggiuntiva non mostrata nel video: al prompt «Scrivi in C++ una funzione bool palindroma(const string& s). Solo il codice, massimo 8 righe» due chat nuove hanno dato lo stesso codice, identico riga per riga (due indici che si avvicinano). Per questo il verdetto è DIPENDE. Esito di due prove con un solo modello.",
+  "theme": {
+    "bubble_font": 30,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Stessa domanda, due chat.",
+    "La risposta è la stessa?",
+    "Quasi: guarda il confine"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Stesso prompt, due chat",
+      "heights": [
+        620,
+        620
+      ],
+      "panels": [
+        {
+          "title": "Chat 1",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Inventa un esercizio di C++ sui cicli for per una terza superiore. Solo il testo dell'esercizio, massimo 25 parole."
+            },
+            {
+              "role": "ai",
+              "text": "Scrivi un programma C++ che legge un intero n e, con un ciclo for, stampa i multipli di 3 **da 1 a n** e la loro somma finale."
+            }
+          ]
+        },
+        {
+          "title": "Chat 2",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Inventa un esercizio di C++ sui cicli for per una terza superiore. Solo il testo dell'esercizio, massimo 25 parole."
+            },
+            {
+              "role": "ai",
+              "text": "Scrivi un programma C++ che legge un intero N e, con un ciclo for, stampa tutti i multipli di 3 **minori di N,** poi la loro somma."
+            }
+          ],
+          "badge": {
+            "text": "≈ DIPENDE: quasi uguali",
+            "tone": "warn"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Stessa domanda, risposta **simile:** controlla i **dettagli.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: fatti fare le domande",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Stessa domanda, stessa risposta? Lo stesso prompt in due chat nuove: due esercizi quasi identici, ma uno dice «da 1 a n» e l'altro «minori di N». Con n = 9 gli output sono diversi. Verdetto: dipende. Prova reale con Claude.",
+    "theory": [
+      "Un modello linguistico genera la risposta un pezzo alla volta scegliendo tra continuazioni probabili: due chat possono divergere.",
+      "Qui cambia il confine: «da 1 a n» include n, «minori di N» lo esclude. Con n = 9: 3 6 9 (somma 18) contro 3 6 (somma 9).",
+      "Con un prompt di solo codice (funzione palindroma) le due chat hanno dato lo stesso codice, riga per riga: più la richiesta è precisa, meno la risposta varia.",
+      "Se una risposta ti serve uguale per tutti (un esercizio, una consegna), salvala: richiederla non la riproduce."
+    ],
+    "caption_en": "Same question, same answer? The same prompt in two new chats: two almost identical exercises, but one says \"from 1 to n\" and the other \"less than N\". With n = 9 the outputs differ. Verdict: it depends. Real test with Claude.",
+    "theory_en": [
+      "A language model builds its answer piece by piece, choosing among likely continuations: two chats can diverge.",
+      "Here the boundary changes: \"from 1 to n\" includes n, \"less than N\" excludes it. With n = 9: 3 6 9 (sum 18) versus 3 6 (sum 9).",
+      "With a code-only prompt (a palindrome function) both chats gave the same code, line by line: the more precise the request, the less the answer varies.",
+      "If you need the same answer for everyone (an exercise, an assignment), save it: asking again does not reproduce it."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#mythbusters",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

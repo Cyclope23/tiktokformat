@@ -1,0 +1,18 @@
+Una richiesta vaga obbliga l'AI a decidere al posto tuo. Stessa classe Java (Prestito, biblioteca della scuola) con e senza «prima fammi le domande che ti servono»: nel secondo caso i dettagli li scegli tu. Prova reale con Claude.
+
+Richiamo teorico:
+- Se la specifica è incompleta l'AI riempie i buchi con ipotesi: qui libro e utente come String e una scadenza calcolata con una durata scelta da lei.
+- «Prima di scrivere, fammi le domande che ti servono (max 3)» porta le ipotesi allo scoperto prima del codice.
+- Le tre domande sono scelte di progetto vere: quali dati, classi separate (Libro, Studente) o stringhe, ritardo e multa.
+- Nota sul codice: le firme hanno il corpo vuoto { }; getScadenza() va completato con un return, altrimenti non compila.
+
+English:
+A vague request forces the AI to decide for you. The same Java class (Prestito, a school library loan) with and without "first ask me the questions you need": in the second case you choose the details. Real test with Claude.
+
+Theory recap:
+- When the spec is incomplete the AI fills the gaps with assumptions: here book and user as String and a due date computed with a duration it chose.
+- "Before writing, ask me the questions you need (max 3)" brings the assumptions out before the code.
+- The three questions are real design choices: which data, separate classes (Libro, Studente) or strings, late returns and fines.
+- Code note: the signatures have an empty body { }; getScadenza() needs a return to compile.
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #java #programmazione #oop
