@@ -1,0 +1,99 @@
+{
+  "id": "f1-03-la-domanda-orienta",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "AI Mythbusters",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni domanda; impostazione della chat: risposte molto concise (max 35 parole), testo semplice. Prova aggiuntiva non mostrata nel video: alla domanda con premessa falsa «Perché il bubble sort è la scelta migliore per ordinare 1000 interi in C++?» l'AI ha risposto «In realtà non lo è» e ha indicato std::sort. Verificato: su 1000 elementi il bubble sort fa al massimo 499.500 confronti (n(n-1)/2). Esito di una sola prova con un solo modello.",
+  "theme": {
+    "bubble_font": 30,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Array o ArrayList?",
+    "Dipende da come lo chiedi.",
+    "Due domande, due risposte"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Un tema, due domande",
+      "heights": [
+        600,
+        640
+      ],
+      "panels": [
+        {
+          "title": "Domanda A",
+          "messages": [
+            {
+              "role": "user",
+              "text": "In Java, quali **vantaggi** ha un **array** rispetto a un ArrayList?"
+            },
+            {
+              "role": "ai",
+              "text": "Un array è più veloce e leggero: usa meno memoria, accetta direttamente i **tipi primitivi** (int, double) senza boxing e ha sintassi semplice con []. Ha però dimensione fissa, mentre ArrayList è **dinamico.**"
+            }
+          ]
+        },
+        {
+          "title": "Domanda B",
+          "messages": [
+            {
+              "role": "user",
+              "text": "In Java, quali **vantaggi** ha un **ArrayList** rispetto a un array?"
+            },
+            {
+              "role": "ai",
+              "text": "Un **ArrayList** ha dimensione dinamica: cresce e si riduce da solo, mentre l'array ha lunghezza fissa. Offre metodi pronti come add, remove, contains e size, e gestisce oggetti con i generics. Con i tipi primitivi serve il wrapper (Integer, ecc.)."
+            }
+          ],
+          "badge": {
+            "text": "✓ VERO: due enfasi",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Chiedi **pro e contro,** non una **parte sola.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: spiegami la ricorsione",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "La domanda orienta la risposta? Stesso tema (array o ArrayList in Java), due domande speculari: l'AI risponde a ciò che chiedi e mette in primo piano una parte sola. Verdetto: vero. Prova reale con Claude.",
+    "theory": [
+      "L'AI risponde alla domanda che fai: «quali vantaggi ha X?» mette X in primo piano, anche se i fatti sono gli stessi.",
+      "Per scegliere chiedi un confronto: pro e contro di entrambi e in quale caso conviene ciascuno.",
+      "Array: dimensione fissa, tipi primitivi senza boxing, meno memoria. ArrayList: dimensione dinamica, metodi pronti (add, remove, contains), solo oggetti (Integer al posto di int).",
+      "Precisazione: in un ArrayList size() cala con remove, ma la capacità interna non si riduce da sola (serve trimToSize())."
+    ],
+    "caption_en": "Does the question steer the answer? Same topic (array or ArrayList in Java), two mirrored questions: the AI answers what you ask and puts only one side in the foreground. Verdict: true. Real test with Claude.",
+    "theory_en": [
+      "The AI answers the question you ask: \"what advantages does X have?\" puts X in the foreground, even though the facts are the same.",
+      "To choose, ask for a comparison: pros and cons of both and when each one is the better fit.",
+      "Array: fixed size, primitive types without boxing, less memory. ArrayList: dynamic size, ready-made methods (add, remove, contains), objects only (Integer instead of int).",
+      "Note: in an ArrayList size() drops with remove, but the internal capacity does not shrink by itself (you need trimToSize())."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#mythbusters",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#java",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

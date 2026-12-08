@@ -11,7 +11,9 @@ Opzioni in pubblicazione.json:
   "bloccati":    data -> episodio gia' programmato su Buffer (resta su quella data)
   "riprendi_da": data; gli slot precedenti non bloccati risultano "saltato" e i pronti ripartono da qui
   "ai_adoption": {"posizione": "prima" | "dopo"} -> gli episodi AI Adoption prodotti (episodi/ai-adoption/)
-                 entrano in calendario prima o dopo gli altri pronti (classe "AI", formato "A")
+                 entrano in calendario prima o dopo gli altri pronti (classe "AI", formato "A");
+                 "ordine": [cartelle episodio] fissa l'ordine di uscita (serve a far tornare gli annunci
+                 "Prossimo episodio" negli outro); gli episodi non elencati seguono in ordine alfabetico
 """
 import csv, json, re
 from datetime import date, datetime, timedelta
@@ -114,6 +116,8 @@ def main():
     pronti = list(done)   # gia' prodotti: vanno per primi
     pos_ai = cfg.get("ai_adoption", {}).get("posizione")          # "prima" | "dopo" | assente (serie AI fuori calendario)
     ai = leggi_ai() if pos_ai else []
+    ordine = cfg.get("ai_adoption", {}).get("ordine", [])          # ordine di uscita fissato a mano
+    ai.sort(key=lambda r: (ordine.index(r["episodio"]) if r["episodio"] in ordine else len(ordine), r["episodio"]))
     pronti = ai + pronti if pos_ai == "prima" else pronti + ai
     riprendi = date.fromisoformat(cfg["riprendi_da"]) if cfg.get("riprendi_da") else inizio
     bloccati = {}                     # data -> episodio gia' programmato altrove (Buffer): resta su quella data

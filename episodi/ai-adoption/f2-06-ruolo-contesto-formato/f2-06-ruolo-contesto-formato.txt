@@ -1,0 +1,18 @@
+Come strutturare un prompt in tre parti: ruolo, contesto, formato. Stessa richiesta (casi di test per una funzione C++) con e senza struttura: nel primo caso l'AI deve indovinare le regole, nel secondo dà 5 valori attesi esatti. Prova reale con Claude.
+
+Richiamo teorico:
+- Ruolo: chi deve essere l'AI (un tester pignolo cerca i casi limite, non i casi comodi).
+- Contesto: le regole che l'AI non può indovinare (media troncata, voti validi da 1 a 10, -1 se non ci sono voti validi).
+- Formato: come vuoi la risposta (5 righe, input -> atteso, motivo breve, niente codice).
+- Senza contesto l'AI chiede «5 o 6?»; con il contesto i valori attesi sono precisi e verificabili: -1, -1, 5, 7, 9.
+
+English:
+How to structure a prompt in three parts: role, context, format. Same request (test cases for a C++ function) with and without structure: in the first case the AI has to guess the rules, in the second it gives 5 exact expected values. Real test with Claude.
+
+Theory recap:
+- Role: who the AI should be (a picky tester looks for edge cases, not comfortable ones).
+- Context: the rules the AI cannot guess (truncated average, valid grades from 1 to 10, -1 when there are no valid grades).
+- Format: how you want the answer (5 lines, input -> expected, short reason, no code).
+- Without context the AI asks "5 or 6?"; with context the expected values are precise and checkable: -1, -1, 5, 7, 9.
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #testing

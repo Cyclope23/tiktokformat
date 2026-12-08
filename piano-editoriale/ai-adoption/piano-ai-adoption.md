@@ -122,23 +122,66 @@ Gli episodi del filone 4 si possono mischiare ai video di programmazione già in
 - Ordine di produzione: 4.1 subito (renderer attuale), poi 2.1, 3.1 e 6.1/6.2 (serve il formato chat "A"), 1.1; il filone 5 per ultimo.
 
 ## Stato di produzione (aggiornato 2026-12-08)
-Prodotti 7 episodi su 44. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
+Prodotti 11 episodi su 44. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
 
 | Episodio | Cartella | Durata | Esito della prova |
 |----------|----------|--------|-------------------|
 | 1.2 "Sei sicuro?" | f1-02-sei-sicuro | 59,5 s | MCD con Euclide: l'AI difende il codice due volte (anche con "lo dice il prof") e mostra la traccia. Verdetto FALSO, con la nota che è una sola prova |
+| 1.3 La domanda orienta la risposta | f1-03-la-domanda-orienta | 43,7 s | Due domande speculari in due chat nuove ("quali vantaggi ha un array rispetto a un ArrayList?" e viceversa): due risposte con enfasi opposte, fatti compatibili. Verdetto VERO. Variante rispetto alla traccia del piano (ordinamento): la prova con premessa falsa sul bubble sort non ha funzionato (l'AI ha risposto "In realtà non lo è"), è annotata nel .json |
 | 2.1 Spiegami questo errore | f2-01-spiegami-questo-errore | 59,5 s | Prompt pigro: cause generiche. Prompt completo (codice, errore, versione, tentativo): causa e correzione minima (`somma() const`) |
+| 2.6 Ruolo + Contesto + Formato | f2-06-ruolo-contesto-formato | 49,4 s | Casi di test per `mediaVoti`: prompt pigro -> elenco generico con il dubbio "5 o 6?"; prompt in tre parti -> 5 righe `input -> atteso`, tutte esatte (-1, -1, 5, 7, 9 verificati con g++) |
+| 2.7 Prompt in due passi | f2-07-prompt-in-due-passi | 55,4 s | Prima il piano top-down in 4 funzioni ("non scrivere codice"), due modifiche dello studente, poi solo `calcolaMedia` (verificata: 0, 7, 5.5). La traccia "da pseudocodice a C++" è diventata "dal problema al piano al codice" |
 | 3.1 Il tutor che fa domande | f3-01-tutor-che-fa-domande | 58,9 s | prodotto il 2026-11-24 |
 | 3.4 Simula l'interrogazione | f3-04-simula-interrogazione | 57 s | prodotto il 2026-11-24 |
 | 3.5 Copiato vs capito | f3-05-copiato-vs-capito | 49,9 s | prodotto il 2026-11-24 |
 | 4.1 Leggere un errore con l'AI | f4-01-leggere-un-errore | 57,2 s | `std::out_of_range` con `at()`: spiegazione del messaggio, una domanda, correzione a mano (`i + 1 < t.size()`), caso del vector vuoto |
 | 6.1 Metodo Feynman | f6-01-metodo-feynman | 58,6 s | Ricorsione con Fibonacci: l'AI trova due buchi (caso base, stack) e rilancia con altre due domande senza spiegare |
+| 6.2 Richiamo attivo | f6-02-richiamo-attivo | 49,8 s | Appunti su Vector e ArrayList riscritti con 4 parole nascoste; lo studente ne sbaglia una di proposito (get(i) = O(n)), l'AI la corregge: O(1). Capacità verificate con JDK 21 (Vector 10 -> 20, ArrayList 10 -> 15) |
 
 Come si registrano le risposte (dal 2026-12-08): ogni risposta è generata al momento da una chat nuova che riceve solo la conversazione mostrata nel video, con l'impostazione "risposte concise (max N parole), testo semplice"; l'impostazione e le verifiche sono nel campo `impostazioni` del .json. Per restare nei 60 s: risposte dell'AI di 35-40 parole, prompt con codice sotto le 90 parole, al massimo due giri.
 
-Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 6.2 richiamo attivo (annunciato nell'outro di 6.1), 2.2 ricorsione, 2.3 code review, 4.2 NullPointerException, 4.3 off-by-one, 1.3, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
+Ordine di uscita fissato in `pubblicazione.json` (`ai_adoption.ordine`), perché ogni outro annuncia l'episodio successivo: 1.2 -> 2.1 -> 4.1 -> 6.1 -> 6.2 -> 2.6 -> 2.7 -> 1.3 -> 2.2 (da produrre: l'outro di 1.3 annuncia "spiegami la ricorsione").
+
+Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 2.2 ricorsione (il prossimo, già annunciato), 2.3 code review, 2.5 feedback su un algoritmo, 4.2 NullPointerException, 4.3 off-by-one, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
+
+## Concetti chiave sull'AI: copertura del piano (verifica del 2026-12-08)
+Richiesta di Daniele: controllare che la serie tratti anche i concetti di base sull'uso dell'AI (es. come strutturare un prompt).
+
+| Concetto | Dove nel piano | Stato |
+|----------|----------------|-------|
+| Struttura del prompt: ruolo, contesto, formato | 2.6 | prodotto |
+| Dare contesto (codice, errore, versione, tentativi) | 2.1, 2.2 | 2.1 prodotto |
+| Vincoli e criteri nella richiesta | 2.3, 2.4, 2.5 | da produrre |
+| Scomporre: prima il piano, poi il codice | 2.7 | prodotto |
+| Ruolo e regole fisse (istruzione di sistema) | 3.1, 5.4 | 3.1 prodotto |
+| Esempi nel prompt (few-shot) | solo 5.6, in fondo alla serie | lacuna nel filone 2 |
+| Formato strutturato dell'output (JSON) | 5.3 | da produrre |
+| Allucinazioni (funzioni inventate, riassunti infedeli) | 1.1, 3.8 | da produrre |
+| Compiacenza ("Sei sicuro?") | 1.2 | prodotto |
+| La formulazione orienta la risposta | 1.3 | prodotto |
+| Token | 1.4 | da produrre (serve la scena token) |
+| Limite di conoscenza | 1.5 | da produrre |
+| Verificare eseguendo e misurando | 1.6, 1.7, filone 4 | 4.1 prodotto |
+| Trasparenza sull'uso | 3.6 | da produrre |
+| Rischi e privacy | 5.7, in fondo alla serie | da anticipare |
+| Finestra di contesto (in una chat lunga le prime regole si perdono) | assente | lacuna |
+| Non determinismo (stesso prompt, risposte diverse) | assente | lacuna |
+| Far fare all'AI le domande di chiarimento prima di rispondere | assente | lacuna |
+| Delimitatori: separare istruzioni e codice/dati | assente | lacuna |
+| Iterare: correggere la risposta invece di ricominciare | solo implicito in 2.7 e 4.1 | lacuna |
+
+Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filoni 1 e 2); mancano sei concetti. Episodi proposti per chiuderli, DA VALIDARE (non ancora nelle tabelle dei filoni, tutti fattibili con le scene attuali):
+- 2.8 Esempi nel prompt (few-shot): stessi commenti/nomi di variabile richiesti con e senza due esempi dello stile voluto; regola "un esempio vale dieci aggettivi".
+- 2.9 Fatti fare le domande: specifica ambigua (gestione prestiti di una biblioteca in Java) con e senza "prima di scrivere, fammi le domande che ti servono".
+- 2.10 Delimitatori: codice incollato in mezzo alla richiesta contro codice chiuso tra delimitatori con istruzioni separate.
+- 2.11 Correggi, non ricominciare: seconda richiesta mirata ("tieni tutto, cambia solo il ciclo") contro prompt riscritto da capo.
+- 1.8 "L'AI ricorda tutto?": regola data all'inizio (es. "solo C++ senza librerie") e verifica dopo molti messaggi; finestra di contesto.
+- 1.9 "Stessa domanda, stessa risposta?": stesso prompt in due chat nuove, due soluzioni diverse dello stesso problema; non determinismo.
+- 3.9 Cosa non incollare nella chat: codice con credenziali del database e dati di persone, versione ripulita con segnaposto (anticipa 5.7).
 
 ## Da fare
+- Validare gli episodi proposti nella sezione "Concetti chiave sull'AI" (2.8-2.11, 1.8, 1.9, 3.9) e inserirli nelle tabelle dei filoni.
+- Produrre 2.2 (annunciato dall'outro di 1.3) prima del suo slot.
 - Scene `cards`, `textdiff`, `tree`, `note` in strumenti/render_chat.py (vedi sopra).
 - Ritmo "1 episodio AI ogni 3 giorni" in strumenti/pianifica.py: oggi gli episodi AI prodotti occupano i primi slot liberi di fila (`ai_adoption.posizione = "prima"`).
 - Filone 4.7 (SQL) dipende dal supporto SQLite del renderer.

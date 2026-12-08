@@ -1,0 +1,18 @@
+Il prompt in due passi: prima chiedi il piano top-down (funzioni e parametri), lo correggi, poi chiedi il codice di una funzione alla volta. Correggere un piano costa una riga, correggere decine di righe di codice no. Prova reale con Claude.
+
+Richiamo teorico:
+- Passo 1: «non scrivere codice», solo il piano: funzioni, parametri, valori restituiti (metodo top-down).
+- Il piano si legge in dieci secondi: qui sono bastate due modifiche (voto non valido da richiedere, vector vuoto).
+- Passo 2: una funzione alla volta. Codice corto, che riesci a leggere e a provare.
+- (double)somma / v.size() evita la divisione intera; v.empty() evita la divisione per zero.
+
+English:
+The two-step prompt: first ask for the top-down plan (functions and parameters), fix it, then ask for the code one function at a time. Fixing a plan costs one line, fixing dozens of lines of code does not. Real test with Claude.
+
+Theory recap:
+- Step 1: "do not write code", only the plan: functions, parameters, return values (top-down method).
+- A plan is read in ten seconds: here two changes were enough (invalid grade asked again, empty vector).
+- Step 2: one function at a time. Short code you can read and test.
+- (double)somma / v.size() avoids integer division; v.empty() avoids division by zero.
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #topdown

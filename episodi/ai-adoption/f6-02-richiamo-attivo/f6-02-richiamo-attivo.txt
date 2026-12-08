@@ -1,0 +1,18 @@
+Richiamo attivo con l'AI: dai tuoi appunti su ArrayList e Vector a un testo con le parole chiave nascoste. Rispondi tu, l'AI corregge e sai subito cosa ripassare. Prova reale con Claude.
+
+Richiamo teorico:
+- Richiamo attivo: recuperare l'informazione dalla memoria fissa più che rileggerla; l'errore indica cosa ripassare.
+- Chiedi all'AI di nascondere le parole chiave dei TUOI appunti, senza soluzioni, e di correggere dopo.
+- Vector è sincronizzato, ArrayList no; quando è pieno Vector raddoppia la capacità (10 → 20), ArrayList cresce del 50% (10 → 15).
+- get(i) costa O(1) in entrambi (array interno); add(0, x) costa O(n) perché sposta tutti gli elementi.
+
+English:
+Active recall with AI: from your notes on ArrayList and Vector to a text with the key words hidden. You answer, the AI corrects, and you know at once what to review. Real test with Claude.
+
+Theory recap:
+- Active recall: retrieving information from memory fixes it better than rereading; the mistake shows what to review.
+- Ask the AI to hide the key words of YOUR notes, without solutions, and to correct afterwards.
+- Vector is synchronized, ArrayList is not; when full, Vector doubles its capacity (10 → 20), ArrayList grows by 50% (10 → 15).
+- get(i) costs O(1) in both (internal array); add(0, x) costs O(n) because it shifts every element.
+
+#aiadoption #intelligenzaartificiale #ai #metododistudio #scuola #studytok #learnontiktok #java #programmazione #coding

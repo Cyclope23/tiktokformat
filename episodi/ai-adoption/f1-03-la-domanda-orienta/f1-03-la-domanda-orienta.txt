@@ -1,0 +1,18 @@
+La domanda orienta la risposta? Stesso tema (array o ArrayList in Java), due domande speculari: l'AI risponde a ciò che chiedi e mette in primo piano una parte sola. Verdetto: vero. Prova reale con Claude.
+
+Richiamo teorico:
+- L'AI risponde alla domanda che fai: «quali vantaggi ha X?» mette X in primo piano, anche se i fatti sono gli stessi.
+- Per scegliere chiedi un confronto: pro e contro di entrambi e in quale caso conviene ciascuno.
+- Array: dimensione fissa, tipi primitivi senza boxing, meno memoria. ArrayList: dimensione dinamica, metodi pronti (add, remove, contains), solo oggetti (Integer al posto di int).
+- Precisazione: in un ArrayList size() cala con remove, ma la capacità interna non si riduce da sola (serve trimToSize()).
+
+English:
+Does the question steer the answer? Same topic (array or ArrayList in Java), two mirrored questions: the AI answers what you ask and puts only one side in the foreground. Verdict: true. Real test with Claude.
+
+Theory recap:
+- The AI answers the question you ask: "what advantages does X have?" puts X in the foreground, even though the facts are the same.
+- To choose, ask for a comparison: pros and cons of both and when each one is the better fit.
+- Array: fixed size, primitive types without boxing, less memory. ArrayList: dynamic size, ready-made methods (add, remove, contains), objects only (Integer instead of int).
+- Note: in an ArrayList size() drops with remove, but the internal capacity does not shrink by itself (you need trimToSize()).
+
+#aiadoption #intelligenzaartificiale #ai #mythbusters #scuola #studytok #learnontiktok #java #programmazione #coding

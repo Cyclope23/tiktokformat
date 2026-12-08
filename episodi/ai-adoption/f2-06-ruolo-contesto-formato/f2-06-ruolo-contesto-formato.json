@@ -1,0 +1,105 @@
+{
+  "id": "f2-06-ruolo-contesto-formato",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni prompt; impostazione della chat: risposte molto concise (max 30 e 45 parole), testo semplice. I 5 valori attesi sono stati verificati con una implementazione di mediaVoti in g++ 16.2: -1, -1, 5, 7, 9.",
+  "theme": {
+    "bubble_font": 28,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Chiedi i test all'AI.",
+    "Ma lei conosce le regole?",
+    "Ruolo, contesto, formato"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Stessi test, due prompt",
+      "heights": [
+        530,
+        770
+      ],
+      "panels": [
+        {
+          "title": "✗ Prompt pigro",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Scrivi i casi di test per int mediaVoti(const vector<int>& v)."
+            },
+            {
+              "role": "ai",
+              "text": "Testa questi casi su **mediaVoti:** vettore vuoto (evita divisione per zero), un solo voto, voti uguali, {6,7,8} con media 7, {5,6} con arrotondamento **(5 o 6?),** valori estremi 0 e 10, voti negativi o fuori range."
+            }
+          ],
+          "badge": {
+            "text": "✗ Non sa le regole",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Ruolo + Contesto + Formato",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "**Ruolo:** sei un tester C++ pignolo.\n**Contesto:** int mediaVoti(const vector<int>& v) restituisce la media intera (troncata) dei voti validi, da 1 a 10; ignora i voti fuori intervallo; se non ci sono voti validi restituisce -1.\n**Formato:** 5 casi limite, uno per riga: input -> atteso (motivo in 3 parole). Niente codice."
+            },
+            {
+              "role": "ai",
+              "text": "[] -> -1 (nessun voto valido)\n{0, 11, -3} -> -1 (tutti fuori intervallo)\n{1, 10} -> 5 (estremi inclusi, 11/2 troncato)\n{7, 8, 0, 15} -> 7 (ignora invalidi, 15/2 troncato)\n{10, 10, 9} -> 9 (29/3 troncato)"
+            }
+          ],
+          "badge": {
+            "text": "✓ 5 su 5 esatti",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "**Ruolo,** **contesto,** **formato:** un prompt in tre parti."
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: il prompt in due passi",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Come strutturare un prompt in tre parti: ruolo, contesto, formato. Stessa richiesta (casi di test per una funzione C++) con e senza struttura: nel primo caso l'AI deve indovinare le regole, nel secondo dà 5 valori attesi esatti. Prova reale con Claude.",
+    "theory": [
+      "Ruolo: chi deve essere l'AI (un tester pignolo cerca i casi limite, non i casi comodi).",
+      "Contesto: le regole che l'AI non può indovinare (media troncata, voti validi da 1 a 10, -1 se non ci sono voti validi).",
+      "Formato: come vuoi la risposta (5 righe, input -> atteso, motivo breve, niente codice).",
+      "Senza contesto l'AI chiede «5 o 6?»; con il contesto i valori attesi sono precisi e verificabili: -1, -1, 5, 7, 9."
+    ],
+    "caption_en": "How to structure a prompt in three parts: role, context, format. Same request (test cases for a C++ function) with and without structure: in the first case the AI has to guess the rules, in the second it gives 5 exact expected values. Real test with Claude.",
+    "theory_en": [
+      "Role: who the AI should be (a picky tester looks for edge cases, not comfortable ones).",
+      "Context: the rules the AI cannot guess (truncated average, valid grades from 1 to 10, -1 when there are no valid grades).",
+      "Format: how you want the answer (5 lines, input -> expected, short reason, no code).",
+      "Without context the AI asks \"5 or 6?\"; with context the expected values are precise and checkable: -1, -1, 5, 7, 9."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#testing"
+    ]
+  }
+}

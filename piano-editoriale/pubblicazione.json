@@ -63,7 +63,17 @@
   "settimane": 30,
   "riprendi_da": "2026-12-03",
   "ai_adoption": {
-    "posizione": "prima"
+    "posizione": "prima",
+    "ordine": [
+      "f1-02-sei-sicuro",
+      "f2-01-spiegami-questo-errore",
+      "f4-01-leggere-un-errore",
+      "f6-01-metodo-feynman",
+      "f6-02-richiamo-attivo",
+      "f2-06-ruolo-contesto-formato",
+      "f2-07-prompt-in-due-passi",
+      "f1-03-la-domanda-orienta"
+    ]
   },
   "bloccati": {
     "2026-11-19": "01-variabili-costanti-cpp",

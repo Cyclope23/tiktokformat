@@ -1,0 +1,87 @@
+{
+  "id": "f6-02-richiamo-attivo",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Studiare meglio con l'AI",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una sola conversazione di due turni; impostazione della chat: risposte molto concise (max 45 e 35 parole), testo semplice. Appunti verificati con JDK 21: Vector passa da capacità 10 a 20 (raddoppia), ArrayList da 10 a 15 (+50%); get(i) è O(1), add(0, x) è O(n). La risposta 4 dello studente è sbagliata di proposito.",
+  "theme": {
+    "bubble_font": 32,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Rileggi gli appunti tre volte.",
+    "Domani non ricordi nulla.",
+    "Nascondi le parole"
+  ],
+  "scenes": [
+    {
+      "kind": "chat",
+      "caption": "1 · Appunti con i buchi",
+      "title": "Richiamo attivo",
+      "tone": "good",
+      "messages": [
+        {
+          "role": "user",
+          "text": "**Richiamo attivo** sui miei appunti di Java: riscrivili nascondendo **4 parole chiave** con ____ numerati, **senza soluzioni.** Poi correggi le mie risposte.\nVector è sincronizzato, ArrayList no: con un solo thread ArrayList è più veloce. Quando è pieno, Vector raddoppia la capacità, ArrayList cresce del 50%. get(i) costa O(1), add(0, x) costa O(n): sposta gli elementi."
+        },
+        {
+          "role": "ai",
+          "text": "Vector è ____1, ArrayList no: con un solo thread ArrayList è più veloce. Quando è pieno, Vector ____2 la capacità, ArrayList cresce del ____3. get(i) costa ____4, add(0, x) costa O(n): sposta gli elementi.\nScrivi le tue risposte e le correggo."
+        },
+        {
+          "role": "user",
+          "text": "1 sincronizzato, 2 raddoppia, 3 50%, 4 O(n)"
+        },
+        {
+          "role": "ai",
+          "text": "Giuste 1 **sincronizzato,** 2 raddoppia e 3 50%. La 4 è sbagliata: get(i) costa **O(1),** accesso diretto per indice. O(n) è add(0, x). Tre su quattro: ripassa la 4!"
+        }
+      ],
+      "badge": {
+        "text": "✓ Sai cosa ripassare",
+        "tone": "good"
+      }
+    },
+    {
+      "kind": "rule",
+      "text": "Ripassare non è **rileggere:** è **ricordare.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: ruolo, contesto, formato",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Richiamo attivo con l'AI: dai tuoi appunti su ArrayList e Vector a un testo con le parole chiave nascoste. Rispondi tu, l'AI corregge e sai subito cosa ripassare. Prova reale con Claude.",
+    "theory": [
+      "Richiamo attivo: recuperare l'informazione dalla memoria fissa più che rileggerla; l'errore indica cosa ripassare.",
+      "Chiedi all'AI di nascondere le parole chiave dei TUOI appunti, senza soluzioni, e di correggere dopo.",
+      "Vector è sincronizzato, ArrayList no; quando è pieno Vector raddoppia la capacità (10 → 20), ArrayList cresce del 50% (10 → 15).",
+      "get(i) costa O(1) in entrambi (array interno); add(0, x) costa O(n) perché sposta tutti gli elementi."
+    ],
+    "caption_en": "Active recall with AI: from your notes on ArrayList and Vector to a text with the key words hidden. You answer, the AI corrects, and you know at once what to review. Real test with Claude.",
+    "theory_en": [
+      "Active recall: retrieving information from memory fixes it better than rereading; the mistake shows what to review.",
+      "Ask the AI to hide the key words of YOUR notes, without solutions, and to correct afterwards.",
+      "Vector is synchronized, ArrayList is not; when full, Vector doubles its capacity (10 → 20), ArrayList grows by 50% (10 → 15).",
+      "get(i) costs O(1) in both (internal array); add(0, x) costs O(n) because it shifts every element."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#metododistudio",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#java",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

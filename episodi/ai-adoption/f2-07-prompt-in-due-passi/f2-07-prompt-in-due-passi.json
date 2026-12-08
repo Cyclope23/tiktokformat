@@ -1,0 +1,87 @@
+{
+  "id": "f2-07-prompt-in-due-passi",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una sola conversazione di due turni; impostazione della chat: risposte molto concise (max 45 parole; per il codice max 8 righe, testo semplice). Funzione verificata con g++ 16.2 -Wall: calcolaMedia({}) = 0, {6, 7, 8} = 7, {5, 6} = 5.5.",
+  "theme": {
+    "bubble_font": 27,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "«Scrivimi il programma».",
+    "Arriva tutto, e va rifatto.",
+    "Chiedi prima il piano"
+  ],
+  "scenes": [
+    {
+      "kind": "chat",
+      "caption": "1 · Piano prima, codice dopo",
+      "title": "Top-down in due passi",
+      "tone": "good",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Devo scrivere in C++ un programma che legge N voti (da 1 a 10) e stampa media, voto massimo e numero di insufficienze. **Non scrivere codice:** dammi il **piano top-down** in 4 passi, con nome e parametri di ogni funzione."
+        },
+        {
+          "role": "ai",
+          "text": "Piano top-down:\n1. leggiVoti(int n) -> vector<int>: legge e valida N voti (1-10).\n2. calcolaMedia(const vector<int>& v) -> double: somma divisa per N.\n3. votoMassimo(const vector<int>& v) -> int: scorre e tiene il massimo.\n4. contaInsufficienze(const vector<int>& v) -> int: conta i voti sotto 6. Il main chiama le funzioni e stampa i risultati."
+        },
+        {
+          "role": "user",
+          "text": "Piano ok, con **due modifiche:** nel passo 1 un voto non valido va richiesto di nuovo; nel passo 2, se il vector è vuoto, restituisci 0. Ora scrivi **solo calcolaMedia.**"
+        },
+        {
+          "role": "ai",
+          "text": "double calcolaMedia(const vector<int>& v) {\n  if (v.empty()) return 0;\n  int somma = 0;\n  for (int x : v) somma += x;\n  return (double)somma / v.size();\n}"
+        }
+      ],
+      "badge": {
+        "text": "✓ Piano corretto",
+        "tone": "good"
+      }
+    },
+    {
+      "kind": "rule",
+      "text": "Prima il **piano,** poi il **codice.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: la domanda orienta la risposta",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Il prompt in due passi: prima chiedi il piano top-down (funzioni e parametri), lo correggi, poi chiedi il codice di una funzione alla volta. Correggere un piano costa una riga, correggere decine di righe di codice no. Prova reale con Claude.",
+    "theory": [
+      "Passo 1: «non scrivere codice», solo il piano: funzioni, parametri, valori restituiti (metodo top-down).",
+      "Il piano si legge in dieci secondi: qui sono bastate due modifiche (voto non valido da richiedere, vector vuoto).",
+      "Passo 2: una funzione alla volta. Codice corto, che riesci a leggere e a provare.",
+      "(double)somma / v.size() evita la divisione intera; v.empty() evita la divisione per zero."
+    ],
+    "caption_en": "The two-step prompt: first ask for the top-down plan (functions and parameters), fix it, then ask for the code one function at a time. Fixing a plan costs one line, fixing dozens of lines of code does not. Real test with Claude.",
+    "theory_en": [
+      "Step 1: \"do not write code\", only the plan: functions, parameters, return values (top-down method).",
+      "A plan is read in ten seconds: here two changes were enough (invalid grade asked again, empty vector).",
+      "Step 2: one function at a time. Short code you can read and test.",
+      "(double)somma / v.size() avoids integer division; v.empty() avoids division by zero."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#topdown"
+    ]
+  }
+}
