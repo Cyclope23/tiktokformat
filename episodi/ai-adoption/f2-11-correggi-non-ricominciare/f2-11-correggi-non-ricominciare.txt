@@ -1,0 +1,18 @@
+Correggi, non ricominciare: il codice dell'AI va quasi bene e vuoi solo un ciclo diverso. In una chat nuova cambia anche ciò che avevi già accettato; nella stessa chat basta «tieni tutto, cambia solo il ciclo». Prova reale con Claude.
+
+Richiamo teorico:
+- Nella stessa chat l'AI ha davanti la sua risposta: una richiesta mirata modifica un punto e lascia il resto com'era.
+- Ripartendo da capo si perdono le scelte già accettate: qui nome della variabile (c diventa conta), graffe e lunghezza (da 6 a 9 righe).
+- Richiesta mirata in tre parti: cosa tenere, cosa cambiare, come lo vuoi.
+- Nota sul codice: i < v.size() confronta int e size_t; con -Wall g++ avvisa (sign-compare). Si evita con size_t i oppure (int)v.size().
+
+English:
+Fix it, don't start over: the AI's code is almost right and you only want a different loop. In a new chat even what you had already accepted changes; in the same chat "keep everything, change only the loop" is enough. Real test with Claude.
+
+Theory recap:
+- In the same chat the AI has its own answer in front of it: a targeted request changes one point and leaves the rest as it was.
+- Starting over loses the choices you had already accepted: here the variable name (c becomes conta), braces and length (from 6 to 9 lines).
+- A targeted request has three parts: what to keep, what to change, how you want it.
+- Code note: i < v.size() compares int and size_t; with -Wall g++ warns (sign-compare). Avoid it with size_t i or (int)v.size().
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #coding

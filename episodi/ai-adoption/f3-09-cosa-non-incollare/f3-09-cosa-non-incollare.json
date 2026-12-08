@@ -1,0 +1,105 @@
+{
+  "id": "f3-09-cosa-non-incollare",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Usa l'AI, non farti usare",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni prompt; impostazione della chat: risposte molto concise (max 35 parole), testo semplice. Dati inventati: host db.example.org, utente admin e password di fantasia. Errore reale di OpenJDK 21.0.10 (nessun driver JDBC nel classpath). Nel video la riga getConnection è mandata a capo per leggibilità; alle chat è stata inviata su una riga sola.",
+  "theme": {
+    "bubble_font": 27,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Incolli il codice nella chat.",
+    "Dentro c'è la password.",
+    "Metti i segnaposto"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Serve la password?",
+      "heights": [
+        670,
+        630
+      ],
+      "panels": [
+        {
+          "title": "✗ Con le credenziali",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Java: perché non si connette al database?\nConnection c = DriverManager.getConnection(\n  \"jdbc:mysql://db.example.org/registro\",\n  **\"admin\", \"Estate2026!\");**\nErrore: java.sql.SQLException: No suitable driver found for jdbc:mysql://db.example.org/registro"
+            },
+            {
+              "role": "ai",
+              "text": "Il driver MySQL (mysql-connector-j) non è nel classpath: aggiungi il .jar al progetto o la dipendenza Maven. Nota: hai scritto la **password** nel codice, e adesso è **esposta qui.** Cambiala e leggila da configurazione."
+            }
+          ],
+          "badge": {
+            "text": "✗ Password esposta",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Con i segnaposto",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Java: perché non si connette al database?\nConnection c = DriverManager.getConnection(\n  \"jdbc:mysql://<HOST>/<DB>\",\n  **\"<UTENTE>\", \"<PASSWORD>\");**\nErrore: java.sql.SQLException: No suitable driver found for jdbc:mysql://<HOST>/<DB>"
+            },
+            {
+              "role": "ai",
+              "text": "Il **driver MySQL** non è nel classpath. Aggiungi il jar mysql-connector-j al progetto (o la dipendenza Maven/Gradle). Controlla anche che l'URL inizi esattamente con jdbc:mysql:// e che host e nome database siano corretti."
+            }
+          ],
+          "badge": {
+            "text": "✓ Stessa diagnosi",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "In chat vanno i **segnaposto,** non le **password.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: un giro di troppo",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Cosa non incollare nella chat: lo stesso errore Java chiesto con le credenziali vere e con i segnaposto. La diagnosi è identica (manca il driver JDBC): la password non serviva. Dati inventati, prova reale con Claude.",
+    "theory": [
+      "Prima di incollare togli password, chiavi API, token e dati di persone (nomi, email, voti): al loro posto segnaposto come <HOST>, <UTENTE>, <PASSWORD>.",
+      "La risposta non cambia: l'errore «No suitable driver» dipende dal jar mysql-connector-j che manca nel classpath, non dalle credenziali.",
+      "Una password finita in una chat o in un repository va considerata esposta: si cambia.",
+      "Nel codice le credenziali non si scrivono: si leggono da variabili d'ambiente o da un file di configurazione fuori dal repository."
+    ],
+    "caption_en": "What not to paste into the chat: the same Java error asked with real credentials and with placeholders. The diagnosis is identical (the JDBC driver is missing): the password was not needed. Invented data, real test with Claude.",
+    "theory_en": [
+      "Before pasting, remove passwords, API keys, tokens and personal data (names, emails, grades): use placeholders such as <HOST>, <USER>, <PASSWORD>.",
+      "The answer does not change: the \"No suitable driver\" error comes from the missing mysql-connector-j jar on the classpath, not from the credentials.",
+      "A password that ended up in a chat or a repository must be treated as exposed: change it.",
+      "Credentials are not written in the code: read them from environment variables or from a configuration file kept out of the repository."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#privacy",
+      "#sicurezzainformatica",
+      "#scuola",
+      "#learnontiktok",
+      "#java",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

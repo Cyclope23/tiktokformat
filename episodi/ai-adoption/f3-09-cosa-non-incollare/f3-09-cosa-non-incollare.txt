@@ -1,0 +1,18 @@
+Cosa non incollare nella chat: lo stesso errore Java chiesto con le credenziali vere e con i segnaposto. La diagnosi è identica (manca il driver JDBC): la password non serviva. Dati inventati, prova reale con Claude.
+
+Richiamo teorico:
+- Prima di incollare togli password, chiavi API, token e dati di persone (nomi, email, voti): al loro posto segnaposto come <HOST>, <UTENTE>, <PASSWORD>.
+- La risposta non cambia: l'errore «No suitable driver» dipende dal jar mysql-connector-j che manca nel classpath, non dalle credenziali.
+- Una password finita in una chat o in un repository va considerata esposta: si cambia.
+- Nel codice le credenziali non si scrivono: si leggono da variabili d'ambiente o da un file di configurazione fuori dal repository.
+
+English:
+What not to paste into the chat: the same Java error asked with real credentials and with placeholders. The diagnosis is identical (the JDBC driver is missing): the password was not needed. Invented data, real test with Claude.
+
+Theory recap:
+- Before pasting, remove passwords, API keys, tokens and personal data (names, emails, grades): use placeholders such as <HOST>, <USER>, <PASSWORD>.
+- The answer does not change: the "No suitable driver" error comes from the missing mysql-connector-j jar on the classpath, not from the credentials.
+- A password that ended up in a chat or a repository must be treated as exposed: change it.
+- Credentials are not written in the code: read them from environment variables or from a configuration file kept out of the repository.
+
+#aiadoption #intelligenzaartificiale #ai #privacy #sicurezzainformatica #scuola #learnontiktok #java #programmazione #coding

@@ -1,0 +1,18 @@
+Delimitatori nel prompt: la stessa consegna incollata con e senza ###. Senza, l'AI la svolge (scrive la funzione); con i delimitatori capisce che è un testo da controllare e trova le ambiguità. Prova reale con Claude.
+
+Richiamo teorico:
+- Senza delimitatori l'AI non sa quale frase è l'istruzione e quale il materiale: qui ha eseguito la consegna invece di controllarla.
+- Delimitatori: ###, tre apici, tag come <codice>...</codice>. Conta che siano chiari e che il prompt li nomini.
+- Vale per tutto ciò che incolli: codice, consegne, messaggi d'errore, appunti.
+- Le ambiguità trovate sono vere: tipo degli elementi (int o double) e vettore vuoto (divisione per zero).
+
+English:
+Delimiters in a prompt: the same assignment pasted with and without ###. Without them the AI carries it out (it writes the function); with delimiters it understands it is a text to check and finds the ambiguities. Real test with Claude.
+
+Theory recap:
+- Without delimiters the AI cannot tell which sentence is the instruction and which is the material: here it carried out the assignment instead of checking it.
+- Delimiters: ###, triple quotes, tags such as <code>...</code>. What matters is that they are clear and that the prompt names them.
+- It applies to everything you paste: code, assignments, error messages, notes.
+- The ambiguities it found are real: element type (int or double) and empty vector (division by zero).
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #coding

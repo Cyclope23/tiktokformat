@@ -1,0 +1,121 @@
+{
+  "id": "f2-11-correggi-non-ricominciare",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento. Scena 1 e pannello «Stessa chat»: una sola conversazione di due turni. Pannello «Chat nuova»: una chat nuova con il prompt riscritto. Impostazione della chat: risposte molto concise, testo semplice. Verificato con g++ 16.2: le tre funzioni danno lo stesso risultato (contaPari({1, 2, 3, 4, 6, -8, 0}) = 5, vettore vuoto = 0); con -Wall le due versioni con indice danno l'avviso -Wsign-compare (int confrontato con size_t). Nella chat nuova la firma è rimasta uguale; sono cambiati nome della variabile, graffe e numero di righe (da 6 a 9). Esito di una sola prova.",
+  "theme": {
+    "bubble_font": 28,
+    "user_cps": 60,
+    "ai_cps": 90,
+    "read_wps": 4.7
+  },
+  "hook": [
+    "Il codice dell'AI è quasi giusto.",
+    "Riscrivi tutto il prompt?",
+    "Correggi solo un punto"
+  ],
+  "scenes": [
+    {
+      "kind": "chat",
+      "caption": "1 · La prima risposta",
+      "title": "Prima richiesta",
+      "tone": "good",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Scrivi in C++ la funzione int\u00a0contaPari(const\u00a0vector<int>&\u00a0v) che conta i numeri pari. Solo il codice, massimo 6 righe."
+        },
+        {
+          "role": "ai",
+          "text": "int contaPari(const vector<int>& v) {\n    int c = 0;\n    for (int x : v)\n        if (x % 2 == 0) c++;\n    return c;\n}"
+        }
+      ]
+    },
+    {
+      "kind": "versus",
+      "caption": "2 · Cambiare solo il ciclo",
+      "heights": [
+        675,
+        525
+      ],
+      "panels": [
+        {
+          "title": "✗ Chat nuova",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Scrivi in C++ una funzione che conta i numeri pari di un vettore, con un **for con indice i.** Solo il codice."
+            },
+            {
+              "role": "ai",
+              "text": "int contaPari(const vector<int>& v) {\n    int conta = 0;\n    for (int i = 0; i < v.size(); i++) {\n        if (v[i] % 2 == 0) {\n            conta++;\n        }\n    }\n    return conta;\n}"
+            }
+          ],
+          "badge": {
+            "text": "✗ Cambia anche il resto",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Stessa chat",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "**Tieni tutto, cambia solo il ciclo:** for con indice i, come lo facciamo in classe."
+            },
+            {
+              "role": "ai",
+              "text": "int contaPari(const vector<int>& v) {\n    int c = 0;\n    for (int i = 0; i < v.size(); i++)\n        if (v[i] % 2 == 0) c++;\n    return c;\n}"
+            }
+          ],
+          "badge": {
+            "text": "✓ Cambia solo il ciclo",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Non riscrivere il prompt: **correggi** la **risposta.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: cosa non incollare in chat",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Correggi, non ricominciare: il codice dell'AI va quasi bene e vuoi solo un ciclo diverso. In una chat nuova cambia anche ciò che avevi già accettato; nella stessa chat basta «tieni tutto, cambia solo il ciclo». Prova reale con Claude.",
+    "theory": [
+      "Nella stessa chat l'AI ha davanti la sua risposta: una richiesta mirata modifica un punto e lascia il resto com'era.",
+      "Ripartendo da capo si perdono le scelte già accettate: qui nome della variabile (c diventa conta), graffe e lunghezza (da 6 a 9 righe).",
+      "Richiesta mirata in tre parti: cosa tenere, cosa cambiare, come lo vuoi.",
+      "Nota sul codice: i < v.size() confronta int e size_t; con -Wall g++ avvisa (sign-compare). Si evita con size_t i oppure (int)v.size()."
+    ],
+    "caption_en": "Fix it, don't start over: the AI's code is almost right and you only want a different loop. In a new chat even what you had already accepted changes; in the same chat \"keep everything, change only the loop\" is enough. Real test with Claude.",
+    "theory_en": [
+      "In the same chat the AI has its own answer in front of it: a targeted request changes one point and leaves the rest as it was.",
+      "Starting over loses the choices you had already accepted: here the variable name (c becomes conta), braces and length (from 6 to 9 lines).",
+      "A targeted request has three parts: what to keep, what to change, how you want it.",
+      "Code note: i < v.size() compares int and size_t; with -Wall g++ warns (sign-compare). Avoid it with size_t i or (int)v.size()."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

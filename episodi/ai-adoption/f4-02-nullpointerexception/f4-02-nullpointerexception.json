@@ -1,0 +1,87 @@
+{
+  "id": "f4-02-nullpointerexception",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Debug con l'AI",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una sola conversazione di due turni; impostazione della chat: risposte molto concise (max 35 e 30 parole), testo semplice. Errore reale di OpenJDK 21.0.10 (classi Biblioteca e Main). Verificato: con il costruttore che fa titoli = new ArrayList<>() il programma non lancia più l'eccezione. Nel video la riga dello stack «at Biblioteca...» è senza il rientro iniziale, per non andare a capo.",
+  "theme": {
+    "bubble_font": 28,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "NullPointerException.",
+    "Chiedi il codice corretto?",
+    "Fatti fare una domanda"
+  ],
+  "scenes": [
+    {
+      "kind": "chat",
+      "caption": "1 · Che cosa vale null?",
+      "title": "Debug: NullPointerException",
+      "tone": "good",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Java: il programma parte e poi si ferma con questo errore:\nException in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.util.ArrayList.add(Object)\" because \"this.titoli\" is null\nat Biblioteca.aggiungi(Biblioteca.java:5)\nRiga 3: private ArrayList<String> titoli;\nRiga 5: titoli.add(t);\n**Non darmi il codice corretto:** spiegami il messaggio e fammi **una domanda** per trovare l'errore da solo."
+        },
+        {
+          "role": "ai",
+          "text": "NullPointerException significa che stai usando un oggetto che **vale null:** titoli non punta a nessuna lista. Alla riga 3 l'hai **solo dichiarato.** Quando viene creato l'ArrayList? Guarda il costruttore: contiene qualcosa che assegna a titoli un valore?"
+        },
+        {
+          "role": "user",
+          "text": "Non ho scritto nessun costruttore, quindi titoli non viene mai creato. Aggiungo un costruttore con dentro titoli = new\u00a0ArrayList<>(); è questo?"
+        },
+        {
+          "role": "ai",
+          "text": "Esatto, **hai trovato la causa:** senza costruttore il campo resta null. Con titoli = new\u00a0ArrayList<>() nel costruttore la lista esiste prima di add. Provalo: l'errore sparisce? Poi dimmi quale altro modo avresti per inizializzarla."
+        }
+      ],
+      "badge": {
+        "text": "✓ Trovato da te",
+        "tone": "good"
+      }
+    },
+    {
+      "kind": "rule",
+      "text": "L'errore dice **cosa** è null: tu trovi **perché.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: i delimitatori nel prompt",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "NullPointerException in Java: invece di farti dare il codice corretto, chiedi all'AI di spiegare il messaggio e di farti una domanda. La causa (un ArrayList dichiarato e mai creato) la trovi tu. Prova reale con Claude.",
+    "theory": [
+      "NullPointerException: stai usando un riferimento che vale null. Le versioni recenti di Java (dalla 15) dicono quale: \"this.titoli\" is null.",
+      "Dichiarare un campo non crea l'oggetto: private ArrayList<String> titoli; vale null finché non fai new.",
+      "La riga dello stack (Biblioteca.java:5) dice dove il programma si è fermato; la causa è dove manca l'inizializzazione.",
+      "Correzione: titoli = new ArrayList<>(); nel costruttore, oppure direttamente nella dichiarazione del campo."
+    ],
+    "caption_en": "NullPointerException in Java: instead of asking for the fixed code, ask the AI to explain the message and to ask you one question. You find the cause yourself (an ArrayList declared but never created). Real test with Claude.",
+    "theory_en": [
+      "NullPointerException: you are using a reference that is null. Recent Java versions (15 and later) tell you which one: \"this.titoli\" is null.",
+      "Declaring a field does not create the object: private ArrayList<String> titoli; is null until you call new.",
+      "The stack line (Biblioteca.java:5) says where the program stopped; the cause is where the initialization is missing.",
+      "Fix: titoli = new ArrayList<>(); in the constructor, or directly in the field declaration."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#debug",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#java",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

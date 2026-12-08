@@ -129,7 +129,7 @@ Gli episodi del filone 4 si possono mischiare ai video di programmazione già in
 - Ordine di produzione: 4.1 subito (renderer attuale), poi 2.1, 3.1 e 6.1/6.2 (serve il formato chat "A"), 1.1; il filone 5 per ultimo.
 
 ## Stato di produzione (aggiornato 2026-12-08)
-Prodotti 15 episodi su 51. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
+Prodotti 19 episodi su 51. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
 
 | Episodio | Cartella | Durata | Esito della prova |
 |----------|----------|--------|-------------------|
@@ -144,16 +144,20 @@ Prodotti 15 episodi su 51. Tutti con scene `chat` / `versus` / `rule`, risposte 
 | 2.9 Fatti fare le domande | f2-09-fatti-fare-le-domande | 48,9 s | Classe Java `Prestito`: richiesta secca -> l'AI sceglie String per libro e utente e una scadenza sua; con "prima fammi le domande (max 3)" chiede dati, classi separate o stringhe, ritardo e multa |
 | 3.1 Il tutor che fa domande | f3-01-tutor-che-fa-domande | 58,9 s | prodotto il 2026-11-24 |
 | 3.4 Simula l'interrogazione | f3-04-simula-interrogazione | 57 s | prodotto il 2026-11-24 |
+| 2.10 Delimitatori | f2-10-delimitatori | 51,7 s | Stessa consegna ("Scrivi una funzione C++ che restituisce la media dei voti...") seguita da "Controlla se ci sono errori": senza delimitatori l'AI svolge la consegna (scrive `media`); con il testo tra ### la controlla e trova due ambiguità (tipo degli elementi, vettore vuoto) |
+| 2.11 Correggi, non ricominciare | f2-11-correggi-non-ricominciare | 57,2 s | Tre scene: prima risposta (`contaPari` con range-for), poi chat nuova con prompt riscritto (cambiano anche nome della variabile, graffe, da 6 a 9 righe; la firma resta uguale) contro stessa chat con "tieni tutto, cambia solo il ciclo" (cambia solo il for) |
 | 3.5 Copiato vs capito | f3-05-copiato-vs-capito | 49,9 s | prodotto il 2026-11-24 |
+| 3.9 Cosa non incollare nella chat | f3-09-cosa-non-incollare | 49,6 s | Errore JDBC reale ("No suitable driver") chiesto con credenziali inventate e con segnaposto <HOST>, <DB>, <UTENTE>, <PASSWORD>: stessa diagnosi (manca il driver nel classpath); con la password in chiaro l'AI avvisa che ora è esposta e va cambiata. Solo credenziali, niente dati di persone |
 | 4.1 Leggere un errore con l'AI | f4-01-leggere-un-errore | 57,2 s | `std::out_of_range` con `at()`: spiegazione del messaggio, una domanda, correzione a mano (`i + 1 < t.size()`), caso del vector vuoto |
+| 4.2 NullPointerException | f4-02-nullpointerexception | 54,2 s | Errore reale di JDK 21 (`this.titoli` is null, classi Biblioteca e Main): l'AI spiega il messaggio e chiede del costruttore; lo studente trova da solo che manca `new ArrayList<>()` |
 | 6.1 Metodo Feynman | f6-01-metodo-feynman | 58,6 s | Ricorsione con Fibonacci: l'AI trova due buchi (caso base, stack) e rilancia con altre due domande senza spiegare |
 | 6.2 Richiamo attivo | f6-02-richiamo-attivo | 49,8 s | Appunti su Vector e ArrayList riscritti con 4 parole nascoste; lo studente ne sbaglia una di proposito (get(i) = O(n)), l'AI la corregge: O(1). Capacità verificate con JDK 21 (Vector 10 -> 20, ArrayList 10 -> 15) |
 
 Come si registrano le risposte (dal 2026-12-08): ogni risposta è generata al momento da una chat nuova che riceve solo la conversazione mostrata nel video, con l'impostazione "risposte concise (max N parole), testo semplice"; l'impostazione e le verifiche sono nel campo `impostazioni` del .json. Per restare nei 60 s: risposte dell'AI di 35-40 parole, prompt con codice sotto le 90 parole, al massimo due giri.
 
-Ordine di uscita fissato in `pubblicazione.json` (`ai_adoption.ordine`), perché ogni outro annuncia l'episodio successivo: 1.2 -> 2.1 -> 4.1 -> 6.1 -> 6.2 -> 2.6 -> 2.7 -> 1.3 -> 2.2 -> 2.8 -> 1.9 -> 2.9 -> 4.2 (da produrre: l'outro di 2.9 annuncia "la NullPointerException").
+Ordine di uscita fissato in `pubblicazione.json` (`ai_adoption.ordine`), perché ogni outro annuncia l'episodio successivo: 1.2 -> 2.1 -> 4.1 -> 6.1 -> 6.2 -> 2.6 -> 2.7 -> 1.3 -> 2.2 -> 2.8 -> 1.9 -> 2.9 -> 4.2 -> 2.10 -> 2.11 -> 3.9 -> 4.3 (da produrre: l'outro di 3.9 annuncia "un giro di troppo").
 
-Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 4.2 NullPointerException (il prossimo, già annunciato), 2.10 delimitatori, 2.11 correggi non ricominciare, 1.8 l'AI ricorda tutto?, 3.9 cosa non incollare, 2.3 code review, 2.5 feedback su un algoritmo, 4.3 off-by-one, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
+Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 4.3 off-by-one (il prossimo, già annunciato), 1.8 l'AI ricorda tutto? (serve una conversazione lunga vera, di molti turni: da progettare), 2.3 code review, 2.5 feedback su un algoritmo, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
 
 ## Concetti chiave sull'AI: copertura del piano (verifica del 2026-12-08)
 Richiesta di Daniele: controllare che la serie tratti anche i concetti di base sull'uso dell'AI (es. come strutturare un prompt).
@@ -174,12 +178,12 @@ Richiesta di Daniele: controllare che la serie tratti anche i concetti di base s
 | Limite di conoscenza | 1.5 | da produrre |
 | Verificare eseguendo e misurando | 1.6, 1.7, filone 4 | 4.1 prodotto |
 | Trasparenza sull'uso | 3.6 | da produrre |
-| Rischi e privacy | 3.9 (nuovo), 5.7 | da produrre |
+| Rischi e privacy | 3.9 (nuovo), 5.7 | 3.9 prodotto |
 | Finestra di contesto (in una chat lunga le prime regole si perdono) | 1.8 (nuovo) | da produrre |
 | Non determinismo (stesso prompt, risposte diverse) | 1.9 (nuovo) | prodotto |
 | Far fare all'AI le domande di chiarimento prima di rispondere | 2.9 (nuovo) | prodotto |
-| Delimitatori: separare istruzioni e codice/dati | 2.10 (nuovo) | da produrre |
-| Iterare: correggere la risposta invece di ricominciare | 2.11 (nuovo) | da produrre |
+| Delimitatori: separare istruzioni e codice/dati | 2.10 (nuovo) | prodotto |
+| Iterare: correggere la risposta invece di ricominciare | 2.11 (nuovo) | prodotto |
 
 Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filoni 1 e 2); mancano sei concetti. Episodi proposti per chiuderli, APPROVATI da Daniele il 2026-12-08 e inseriti nelle tabelle dei filoni (totale 51 episodi), tutti fattibili con le scene attuali:
 - 2.8 Esempi nel prompt (few-shot): stessi commenti/nomi di variabile richiesti con e senza due esempi dello stile voluto; regola "un esempio vale dieci aggettivi".
@@ -191,7 +195,8 @@ Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filon
 - 3.9 Cosa non incollare nella chat: codice con credenziali del database e dati di persone, versione ripulita con segnaposto (anticipa 5.7).
 
 ## Da fare
-- Produrre 4.2 (annunciato dall'outro di 2.9) prima del suo slot.
+- Produrre 4.3 (annunciato dall'outro di 3.9) prima del suo slot.
+- 1.8 (finestra di contesto): unico dei 7 episodi approvati ancora da produrre; richiede una prova con molti turni reali.
 - Scene `cards`, `textdiff`, `tree`, `note` in strumenti/render_chat.py (vedi sopra).
 - Ritmo "1 episodio AI ogni 3 giorni" in strumenti/pianifica.py: oggi gli episodi AI prodotti occupano i primi slot liberi di fila (`ai_adoption.posizione = "prima"`).
 - Filone 4.7 (SQL) dipende dal supporto SQLite del renderer.

@@ -76,7 +76,11 @@
       "f2-02-spiegami-la-ricorsione",
       "f2-08-esempi-nel-prompt",
       "f1-09-stessa-domanda-stessa-risposta",
-      "f2-09-fatti-fare-le-domande"
+      "f2-09-fatti-fare-le-domande",
+      "f4-02-nullpointerexception",
+      "f2-10-delimitatori",
+      "f2-11-correggi-non-ricominciare",
+      "f3-09-cosa-non-incollare"
     ]
   },
   "bloccati": {

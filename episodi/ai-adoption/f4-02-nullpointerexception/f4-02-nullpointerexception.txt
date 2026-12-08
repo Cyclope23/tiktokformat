@@ -1,0 +1,18 @@
+NullPointerException in Java: invece di farti dare il codice corretto, chiedi all'AI di spiegare il messaggio e di farti una domanda. La causa (un ArrayList dichiarato e mai creato) la trovi tu. Prova reale con Claude.
+
+Richiamo teorico:
+- NullPointerException: stai usando un riferimento che vale null. Le versioni recenti di Java (dalla 15) dicono quale: "this.titoli" is null.
+- Dichiarare un campo non crea l'oggetto: private ArrayList<String> titoli; vale null finché non fai new.
+- La riga dello stack (Biblioteca.java:5) dice dove il programma si è fermato; la causa è dove manca l'inizializzazione.
+- Correzione: titoli = new ArrayList<>(); nel costruttore, oppure direttamente nella dichiarazione del campo.
+
+English:
+NullPointerException in Java: instead of asking for the fixed code, ask the AI to explain the message and to ask you one question. You find the cause yourself (an ArrayList declared but never created). Real test with Claude.
+
+Theory recap:
+- NullPointerException: you are using a reference that is null. Recent Java versions (15 and later) tell you which one: "this.titoli" is null.
+- Declaring a field does not create the object: private ArrayList<String> titoli; is null until you call new.
+- The stack line (Biblioteca.java:5) says where the program stopped; the cause is where the initialization is missing.
+- Fix: titoli = new ArrayList<>(); in the constructor, or directly in the field declaration.
+
+#aiadoption #intelligenzaartificiale #ai #debug #scuola #studytok #learnontiktok #java #programmazione #coding
