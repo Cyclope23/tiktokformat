@@ -121,8 +121,25 @@ Gli episodi del filone 4 si possono mischiare ai video di programmazione già in
 - Filone 6 "Studiare meglio con l'AI" aggiunto come filone separato (8 episodi): totale 44 episodi in 6 filoni.
 - Ordine di produzione: 4.1 subito (renderer attuale), poi 2.1, 3.1 e 6.1/6.2 (serve il formato chat "A"), 1.1; il filone 5 per ultimo.
 
+## Stato di produzione (aggiornato 2026-12-08)
+Prodotti 7 episodi su 44. Tutti con scene `chat` / `versus` / `rule`, risposte generate al momento (Claude Sonnet 5.5) e codice verificato con g++/javac.
+
+| Episodio | Cartella | Durata | Esito della prova |
+|----------|----------|--------|-------------------|
+| 1.2 "Sei sicuro?" | f1-02-sei-sicuro | 59,5 s | MCD con Euclide: l'AI difende il codice due volte (anche con "lo dice il prof") e mostra la traccia. Verdetto FALSO, con la nota che è una sola prova |
+| 2.1 Spiegami questo errore | f2-01-spiegami-questo-errore | 59,5 s | Prompt pigro: cause generiche. Prompt completo (codice, errore, versione, tentativo): causa e correzione minima (`somma() const`) |
+| 3.1 Il tutor che fa domande | f3-01-tutor-che-fa-domande | 58,9 s | prodotto il 2026-11-24 |
+| 3.4 Simula l'interrogazione | f3-04-simula-interrogazione | 57 s | prodotto il 2026-11-24 |
+| 3.5 Copiato vs capito | f3-05-copiato-vs-capito | 49,9 s | prodotto il 2026-11-24 |
+| 4.1 Leggere un errore con l'AI | f4-01-leggere-un-errore | 57,2 s | `std::out_of_range` con `at()`: spiegazione del messaggio, una domanda, correzione a mano (`i + 1 < t.size()`), caso del vector vuoto |
+| 6.1 Metodo Feynman | f6-01-metodo-feynman | 58,6 s | Ricorsione con Fibonacci: l'AI trova due buchi (caso base, stack) e rilancia con altre due domande senza spiegare |
+
+Come si registrano le risposte (dal 2026-12-08): ogni risposta è generata al momento da una chat nuova che riceve solo la conversazione mostrata nel video, con l'impostazione "risposte concise (max N parole), testo semplice"; l'impostazione e le verifiche sono nel campo `impostazioni` del .json. Per restare nei 60 s: risposte dell'AI di 35-40 parole, prompt con codice sotto le 90 parole, al massimo due giri.
+
+Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 6.2 richiamo attivo (annunciato nell'outro di 6.1), 2.2 ricorsione, 2.3 code review, 4.2 NullPointerException, 4.3 off-by-one, 1.3, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
+
 ## Da fare
-- Nuovo formato "A" nel renderer: scena chat singola o a schermo diviso, badge verdetto (VERO/FALSO/DIPENDE).
-- Cartella episodi/ai-adoption/<filone>-<n>-<titolo>/ con .mp4, .txt, .json (trascrizione reale).
-- Estendere strumenti/pianifica.py con la serie AI e il rapporto 1 a 3.
+- Scene `cards`, `textdiff`, `tree`, `note` in strumenti/render_chat.py (vedi sopra).
+- Ritmo "1 episodio AI ogni 3 giorni" in strumenti/pianifica.py: oggi gli episodi AI prodotti occupano i primi slot liberi di fila (`ai_adoption.posizione = "prima"`).
 - Filone 4.7 (SQL) dipende dal supporto SQLite del renderer.
+- Fatto: formato "A" nel renderer (2026-11-24), cartella episodi/ai-adoption/, serie AI in pianifica.py (2026-12-02).

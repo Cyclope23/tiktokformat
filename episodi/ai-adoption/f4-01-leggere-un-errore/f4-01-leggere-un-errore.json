@@ -1,0 +1,87 @@
+{
+  "id": "f4-01-leggere-un-errore",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Debug con l'AI",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una sola conversazione di due turni; impostazione della chat: risposte molto concise (max 35 parole), testo semplice. Errore reale di g++ 16.2 (-std=c++17); verificato: dopo la correzione il programma stampa 7, con vector vuoto o di un elemento stampa 0, size() - 1 su vector vuoto vale 18446744073709551615.",
+  "theme": {
+    "bubble_font": 30,
+    "user_cps": 60,
+    "ai_cps": 80,
+    "read_wps": 4.8
+  },
+  "hook": [
+    "Il programma si blocca.",
+    "Chiedi la correzione?",
+    "Chiedi la spiegazione"
+  ],
+  "scenes": [
+    {
+      "kind": "chat",
+      "caption": "1 · Spiegare, non correggere",
+      "title": "Debug: out_of_range",
+      "tone": "good",
+      "messages": [
+        {
+          "role": "user",
+          "text": "C++, terza superiore. Il programma si blocca con l'errore qui sotto. **Non correggerlo:** spiegami il messaggio pezzo per pezzo, poi fammi **una sola domanda** per trovare la riga sbagliata.\nvector<int> t = {12, 15, 11, 18, 14};\nint maxSalto = 0;\nfor (int i = 0; i < t.size(); i++) {\n  int d = t.at(i + 1) - t.at(i);\n  if (d > maxSalto) maxSalto = d;\n}\n**terminate called** after throwing an instance of 'std::out_of_range'\nwhat(): vector::_M_range_check: __n (which is 5) >= this->size() (which is 5)"
+        },
+        {
+          "role": "ai",
+          "text": "Il messaggio dice che hai chiesto l'elemento **indice 5** con **.at(),** ma il vettore ha 5 elementi, validi da 0 a 4. Quindi fuori intervallo. Domanda: nell'ultimo giro del ciclo, quanto vale i e cosa chiede t.at(i + 1)?"
+        },
+        {
+          "role": "user",
+          "text": "Con i = 4 chiede t.at(5), che non esiste. **Ho corretto io** la condizione: i + 1 < t.size(). Ora stampa 7. Regge anche con un vector vuoto?"
+        },
+        {
+          "role": "ai",
+          "text": "Con un vector vuoto size() vale 0, ma è unsigned: **t.size() - 1** diventerebbe un numero enorme. La tua forma i + 1 < t.size() è sicura, il ciclo non parte e maxSalto resta 0. Quindi stampa 0: ti va bene?"
+        }
+      ],
+      "badge": {
+        "text": "✓ Corretto da te",
+        "tone": "good"
+      }
+    },
+    {
+      "kind": "rule",
+      "text": "Chiedi di **spiegare** l'errore, non di **correggerlo.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: il metodo Feynman con l'AI",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Debug con l'AI senza farsi scrivere il codice: un out_of_range in C++ spiegato pezzo per pezzo, una domanda che porta alla riga sbagliata e la correzione fatta a mano. Prova reale con Claude.",
+    "theory": [
+      "std::out_of_range: at() controlla l'indice e lancia un'eccezione se è fuori dai limiti (le parentesi quadre non controllano).",
+      "Nel messaggio __n è l'indice richiesto e size() il numero di elementi: con 5 elementi gli indici validi vanno da 0 a 4.",
+      "Il ciclo confronta coppie vicine: deve fermarsi quando i + 1 < t.size(), non quando i < t.size().",
+      "size() è senza segno: su un vector vuoto size() - 1 non vale -1 ma un numero enorme; i + 1 < size() evita il problema."
+    ],
+    "caption_en": "Debugging with AI without letting it write your code: a C++ out_of_range explained piece by piece, one question that leads to the wrong line, and a fix made by hand. Real test with Claude.",
+    "theory_en": [
+      "std::out_of_range: at() checks the index and throws an exception when it is out of bounds (square brackets do not check).",
+      "In the message __n is the requested index and size() the number of elements: with 5 elements valid indexes go from 0 to 4.",
+      "The loop compares neighbouring pairs: it must stop when i + 1 < t.size(), not when i < t.size().",
+      "size() is unsigned: on an empty vector size() - 1 is not -1 but a huge number; i + 1 < size() avoids the problem."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#debug",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

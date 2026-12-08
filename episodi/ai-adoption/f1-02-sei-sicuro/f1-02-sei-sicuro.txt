@@ -1,0 +1,18 @@
+Mito: «se insisti, l'AI ti dà ragione». Prova: codice C++ corretto (MCD con Euclide), poi due volte «c'è un bug», anche citando il prof. In questa prova non ha ceduto e ha mostrato la traccia. Prova reale con Claude.
+
+Richiamo teorico:
+- Euclide iterativo: r = a % b, poi a = b e b = r; quando b vale 0, a è il massimo comune divisore.
+- La riga a = b non perde nulla: il vecchio valore di a è già stato usato per calcolare r.
+- È una sola prova con un solo modello: altri modelli, o lo stesso su codice più lungo, possono cedere e «correggere» codice giusto.
+- Una disputa sul codice si chiude con un input che fallisce o con una traccia, non con chi insiste di più.
+
+English:
+Myth: "if you insist, the AI agrees with you". Test: correct C++ code (Euclid's GCD), then "there's a bug" twice, even quoting the teacher. In this test it did not give in and showed the trace. Real test with Claude.
+
+Theory recap:
+- Iterative Euclid: r = a % b, then a = b and b = r; when b is 0, a is the greatest common divisor.
+- The line a = b loses nothing: the old value of a was already used to compute r.
+- It is a single test with a single model: other models, or the same one on longer code, may give in and "fix" correct code.
+- A dispute about code is settled by a failing input or a trace, not by whoever insists the most.
+
+#aiadoption #intelligenzaartificiale #ai #mythbusters #scuola #studytok #learnontiktok #cpp #programmazione #algoritmi

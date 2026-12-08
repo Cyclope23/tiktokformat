@@ -1,0 +1,18 @@
+Prompt pigro contro prompt completo sullo stesso errore di compilazione in C++ (metodo non const chiamato su un oggetto const). Cambia la domanda, cambia la risposta. Prova reale con Claude.
+
+Richiamo teorico:
+- «Non compila, perché?» costringe l'AI a elencare cause generiche: senza codice e messaggio può solo tirare a indovinare.
+- Un prompt completo dà codice, messaggio d'errore esatto, compilatore e versione, e cosa hai già provato.
+- Su un oggetto const si possono chiamare solo i metodi dichiarati const: int somma() const { ... }.
+- "discards qualifiers" significa che la chiamata toglierebbe il const all'oggetto: il compilatore lo vieta.
+
+English:
+Lazy prompt vs complete prompt on the same C++ compile error (a non-const method called on a const object). Change the question, change the answer. Real test with Claude.
+
+Theory recap:
+- "It doesn't compile, why?" forces the AI to list generic causes: without code and message it can only guess.
+- A complete prompt gives the code, the exact error message, compiler and version, and what you already tried.
+- On a const object you can only call methods declared const: int somma() const { ... }.
+- "discards qualifiers" means the call would drop the object's const: the compiler forbids it.
+
+#aiadoption #intelligenzaartificiale #ai #promptengineering #scuola #studytok #learnontiktok #cpp #programmazione #coding

@@ -1,0 +1,18 @@
+Metodo Feynman con l'AI: spieghi tu la ricorsione (Fibonacci in C++) e l'AI non la rispiega, cerca i buchi e fa domande. Le risposte restano a te. Prova reale con Claude.
+
+Richiamo teorico:
+- Metodo Feynman: spiega l'argomento con parole tue; dove ti blocchi o resti vago c'è un buco da studiare.
+- Chiedi all'AI di non spiegare e non correggere: solo i buchi, con una domanda ciascuno.
+- Ricorsione: servono i casi base (fib(0) = 0, fib(1) = 1), altrimenti le chiamate non finiscono e lo stack si esaurisce.
+- fib(5) fa 15 chiamate, fib(3) è ricalcolato 2 volte, lo stack arriva a 5 frame; fib(30) supera 2,6 milioni di chiamate: la crescita è esponenziale.
+
+English:
+The Feynman technique with AI: you explain recursion (Fibonacci in C++) and the AI does not re-explain it, it looks for the gaps and asks questions. The answers stay with you. Real test with Claude.
+
+Theory recap:
+- Feynman technique: explain the topic in your own words; where you get stuck or vague there is a gap to study.
+- Ask the AI not to explain and not to correct: only the gaps, one question each.
+- Recursion needs base cases (fib(0) = 0, fib(1) = 1), otherwise calls never end and the stack runs out.
+- fib(5) makes 15 calls, fib(3) is recomputed twice, the stack reaches 5 frames; fib(30) exceeds 2.6 million calls: growth is exponential.
+
+#aiadoption #intelligenzaartificiale #ai #metododistudio #scuola #studytok #learnontiktok #cpp #programmazione #algoritmi

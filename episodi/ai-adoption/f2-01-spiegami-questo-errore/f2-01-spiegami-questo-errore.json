@@ -1,0 +1,105 @@
+{
+  "id": "f2-01-spiegami-questo-errore",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Prompt vs Prompt",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una chat nuova per ogni prompt; impostazione della chat: risposte concise (max 28 e 40 parole), testo semplice. Errore reale di g++ 16.2 (-std=c++17); correzione verificata: il programma stampa 10.",
+  "theme": {
+    "bubble_font": 28,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.4
+  },
+  "hook": [
+    "Il programma non compila.",
+    "«Perché?» non basta.",
+    "Pigro vs completo"
+  ],
+  "scenes": [
+    {
+      "kind": "versus",
+      "caption": "1 · Stesso errore, due prompt",
+      "heights": [
+        495,
+        800
+      ],
+      "panels": [
+        {
+          "title": "✗ Prompt pigro",
+          "tone": "bad",
+          "messages": [
+            {
+              "role": "user",
+              "text": "Il mio programma C++ non compila. Perché?"
+            },
+            {
+              "role": "ai",
+              "text": "Servono più dettagli: incolla il **messaggio di errore** del compilatore e il codice. Cause comuni: punto e virgola mancante, **#include** dimenticato, variabile non dichiarata o tipi incompatibili. Con l'errore ti aiuto subito."
+            }
+          ],
+          "badge": {
+            "text": "✗ Tira a indovinare",
+            "tone": "bad"
+          }
+        },
+        {
+          "title": "✓ Prompt completo",
+          "tone": "good",
+          "messages": [
+            {
+              "role": "user",
+              "text": "**g++ 16.2, -std=c++17.** Questa funzione non compila:\n**error:** passing 'const Punto' as 'this' argument discards qualifiers\nstruct Punto {\n  int x, y;\n  int somma() { return x + y; }\n};\nint totale(const vector<Punto>& v) {\n  int s = 0;\n  for (const Punto& p : v) s += p.somma();\n  return s;\n}\n**Ho provato** for (Punto p : v): compila, ma copia ogni elemento. Spiegami la **causa** e dammi la **correzione minima.**"
+            },
+            {
+              "role": "ai",
+              "text": "La causa: p è const, quindi puoi chiamare solo metodi dichiarati **const.** somma() non lo è, perciò il compilatore rifiuta. Correzione minima: scrivi int somma() **const** { return x + y; }. Il ciclo con const Punto& resta com'è, senza copie."
+            }
+          ],
+          "badge": {
+            "text": "✓ Causa e fix",
+            "tone": "good"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "text": "Dai **codice,** **errore,** **versione** e cosa hai **provato.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: leggere un errore con l'AI",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Prompt pigro contro prompt completo sullo stesso errore di compilazione in C++ (metodo non const chiamato su un oggetto const). Cambia la domanda, cambia la risposta. Prova reale con Claude.",
+    "theory": [
+      "«Non compila, perché?» costringe l'AI a elencare cause generiche: senza codice e messaggio può solo tirare a indovinare.",
+      "Un prompt completo dà codice, messaggio d'errore esatto, compilatore e versione, e cosa hai già provato.",
+      "Su un oggetto const si possono chiamare solo i metodi dichiarati const: int somma() const { ... }.",
+      "\"discards qualifiers\" significa che la chiamata toglierebbe il const all'oggetto: il compilatore lo vieta."
+    ],
+    "caption_en": "Lazy prompt vs complete prompt on the same C++ compile error (a non-const method called on a const object). Change the question, change the answer. Real test with Claude.",
+    "theory_en": [
+      "\"It doesn't compile, why?\" forces the AI to list generic causes: without code and message it can only guess.",
+      "A complete prompt gives the code, the exact error message, compiler and version, and what you already tried.",
+      "On a const object you can only call methods declared const: int somma() const { ... }.",
+      "\"discards qualifiers\" means the call would drop the object's const: the compiler forbids it."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#promptengineering",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#coding"
+    ]
+  }
+}

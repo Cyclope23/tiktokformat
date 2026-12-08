@@ -1,0 +1,18 @@
+Debug con l'AI senza farsi scrivere il codice: un out_of_range in C++ spiegato pezzo per pezzo, una domanda che porta alla riga sbagliata e la correzione fatta a mano. Prova reale con Claude.
+
+Richiamo teorico:
+- std::out_of_range: at() controlla l'indice e lancia un'eccezione se è fuori dai limiti (le parentesi quadre non controllano).
+- Nel messaggio __n è l'indice richiesto e size() il numero di elementi: con 5 elementi gli indici validi vanno da 0 a 4.
+- Il ciclo confronta coppie vicine: deve fermarsi quando i + 1 < t.size(), non quando i < t.size().
+- size() è senza segno: su un vector vuoto size() - 1 non vale -1 ma un numero enorme; i + 1 < size() evita il problema.
+
+English:
+Debugging with AI without letting it write your code: a C++ out_of_range explained piece by piece, one question that leads to the wrong line, and a fix made by hand. Real test with Claude.
+
+Theory recap:
+- std::out_of_range: at() checks the index and throws an exception when it is out of bounds (square brackets do not check).
+- In the message __n is the requested index and size() the number of elements: with 5 elements valid indexes go from 0 to 4.
+- The loop compares neighbouring pairs: it must stop when i + 1 < t.size(), not when i < t.size().
+- size() is unsigned: on an empty vector size() - 1 is not -1 but a huge number; i + 1 < size() avoids the problem.
+
+#aiadoption #intelligenzaartificiale #ai #debug #scuola #studytok #learnontiktok #cpp #programmazione #coding

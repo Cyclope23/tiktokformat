@@ -1,0 +1,87 @@
+{
+  "id": "f6-01-metodo-feynman",
+  "format": "A",
+  "series": "AI Adoption",
+  "class": "Studiare meglio con l'AI",
+  "tool": "Claude",
+  "model": "Claude Sonnet 5.5",
+  "registrato": "2026-12-08",
+  "impostazioni": "Risposte generate al momento, una sola conversazione di due turni; impostazione della chat: risposte molto concise (max 35 parole), testo semplice. Numeri verificati con g++ 16.2: fib(5) fa 15 chiamate, fib(3) è calcolato 2 volte, profondità massima dello stack 5 frame, fib(30) fa 2.692.537 chiamate.",
+  "theme": {
+    "bubble_font": 32,
+    "user_cps": 60,
+    "ai_cps": 70,
+    "read_wps": 4.5
+  },
+  "hook": [
+    "Rileggi gli appunti.",
+    "Ti sembra di sapere tutto.",
+    "Prova a spiegarlo"
+  ],
+  "scenes": [
+    {
+      "kind": "chat",
+      "caption": "1 · L'AI cerca solo i buchi",
+      "title": "Metodo Feynman",
+      "tone": "good",
+      "messages": [
+        {
+          "role": "user",
+          "text": "**Metodo Feynman:** ripasso la ricorsione (C++, terza superiore). Ti scrivo la mia spiegazione: **non spiegarmela tu** e non correggerla. Trova i **due buchi** più gravi e per ognuno fammi **una sola domanda.**\n«Una funzione ricorsiva chiama se stessa su un problema più piccolo. Esempio: fib(n) = fib(n - 1) + fib(n - 2). Ogni chiamata ne apre altre due finché arriva in fondo, poi somma i risultati tornando indietro.»"
+        },
+        {
+          "role": "ai",
+          "text": "Buco 1: manca il **caso base:** cosa succede quando n è 0 o 1, e cosa accadrebbe senza di esso? Buco 2: dici \"problema più piccolo\" ma non dove vanno i valori: cosa succede nello **stack** a ogni chiamata?"
+        },
+        {
+          "role": "user",
+          "text": "1. Casi base: fib(0) = 0 e fib(1) = 1; senza, non si ferma mai (stack overflow).\n2. Ogni chiamata resta in attesa nello stack e si chiude dopo quelle che ha aperto. fib(5) fa 15 chiamate."
+        },
+        {
+          "role": "ai",
+          "text": "Buco 1: 15 chiamate per fib(5): quali si ripetono e come cresce il numero con n? Buco 2: cosa tiene ogni chiamata in attesa, e quanti **frame** sono nello **stack** al massimo?"
+        }
+      ],
+      "badge": {
+        "text": "✓ Ora rispondi tu",
+        "tone": "good"
+      }
+    },
+    {
+      "kind": "rule",
+      "text": "Se non sai **spiegarlo,** non l'hai **capito.**"
+    }
+  ],
+  "outro": {
+    "caption": "Prossimo episodio: il richiamo attivo",
+    "cta": "Segui per la serie AI Adoption"
+  },
+  "post": {
+    "caption": "Metodo Feynman con l'AI: spieghi tu la ricorsione (Fibonacci in C++) e l'AI non la rispiega, cerca i buchi e fa domande. Le risposte restano a te. Prova reale con Claude.",
+    "theory": [
+      "Metodo Feynman: spiega l'argomento con parole tue; dove ti blocchi o resti vago c'è un buco da studiare.",
+      "Chiedi all'AI di non spiegare e non correggere: solo i buchi, con una domanda ciascuno.",
+      "Ricorsione: servono i casi base (fib(0) = 0, fib(1) = 1), altrimenti le chiamate non finiscono e lo stack si esaurisce.",
+      "fib(5) fa 15 chiamate, fib(3) è ricalcolato 2 volte, lo stack arriva a 5 frame; fib(30) supera 2,6 milioni di chiamate: la crescita è esponenziale."
+    ],
+    "caption_en": "The Feynman technique with AI: you explain recursion (Fibonacci in C++) and the AI does not re-explain it, it looks for the gaps and asks questions. The answers stay with you. Real test with Claude.",
+    "theory_en": [
+      "Feynman technique: explain the topic in your own words; where you get stuck or vague there is a gap to study.",
+      "Ask the AI not to explain and not to correct: only the gaps, one question each.",
+      "Recursion needs base cases (fib(0) = 0, fib(1) = 1), otherwise calls never end and the stack runs out.",
+      "fib(5) makes 15 calls, fib(3) is recomputed twice, the stack reaches 5 frames; fib(30) exceeds 2.6 million calls: growth is exponential."
+    ],
+    "hashtags": [
+      "#aiadoption",
+      "#intelligenzaartificiale",
+      "#ai",
+      "#metododistudio",
+      "#scuola",
+      "#studytok",
+      "#learnontiktok",
+      "#cpp",
+      "#programmazione",
+      "#algoritmi"
+    ]
+  }
+}
