@@ -159,6 +159,32 @@ Ordine di uscita fissato in `pubblicazione.json` (`ai_adoption.ordine`), perché
 
 Prossimi producibili con le scene attuali (solo `chat` / `versus` / `rule`): 4.3 off-by-one (il prossimo, già annunciato), 1.8 l'AI ricorda tutto? (serve una conversazione lunga vera, di molti turni: da progettare), 2.3 code review, 2.5 feedback su un algoritmo, 1.6, 1.7, 6.4-6.8. Servono scene nuove per 3.2/3.3 (`cards`), 3.6 (`note`), 3.7 (`tree`), 3.8 (`textdiff`), 1.4 (token); 1.1 e 1.5 richiedono il confronto con la documentazione ufficiale.
 
+## Uscite: coda Buffer (aggiornato 2026-12-10)
+Coda letta via API il 2026-12-10: 0 post programmati (i 10 del 3-12/12 sono partiti tutti, alcuni in anticipo), quindi 10 posti liberi. Programmati lo stesso giorno i primi 10 episodi AI dell'ordine di uscita, tutti in Notify Me (promemoria sul telefono, musica scelta in TikTok); coda riletta dopo l'invio: 10 su 10. Le date sono in `bloccati` di pubblicazione.json.
+
+| Data | Ora | Episodio | Cartella | Buffer |
+|------|-----|----------|----------|--------|
+| dom 13/12 | 09:00 | 1.2 "Sei sicuro?" | f1-02-sei-sicuro | programmato |
+| lun 14/12 | 15:30 | 2.1 Spiegami questo errore | f2-01-spiegami-questo-errore | programmato |
+| mar 15/12 | 15:30 | 4.1 Leggere un errore con l'AI | f4-01-leggere-un-errore | programmato |
+| mer 16/12 | 15:30 | 6.1 Metodo Feynman | f6-01-metodo-feynman | programmato |
+| gio 17/12 | 15:30 | 6.2 Richiamo attivo | f6-02-richiamo-attivo | programmato |
+| ven 18/12 | 15:30 | 2.6 Ruolo + Contesto + Formato | f2-06-ruolo-contesto-formato | programmato |
+| sab 19/12 | 11:00 | 2.7 Prompt in due passi | f2-07-prompt-in-due-passi | programmato |
+| dom 20/12 | 20:00 | 1.3 La domanda orienta la risposta | f1-03-la-domanda-orienta | programmato |
+| lun 21/12 | 15:30 | 2.2 Spiegami la ricorsione | f2-02-spiegami-la-ricorsione | programmato |
+| mar 22/12 | 15:30 | 2.8 Esempi nel prompt (few-shot) | f2-08-esempi-nel-prompt | programmato |
+| mer 23/12 | 15:30 | 1.9 Stessa domanda, stessa risposta? | f1-09-stessa-domanda-stessa-risposta | da programmare |
+| gio 24/12 | 15:30 | 2.9 Fatti fare le domande | f2-09-fatti-fare-le-domande | da programmare |
+| ven 25/12 | 15:30 | 4.2 NullPointerException | f4-02-nullpointerexception | da programmare |
+| sab 26/12 | 11:00 | 2.10 Delimitatori | f2-10-delimitatori | da programmare |
+| dom 27/12 | 20:00 | 2.11 Correggi, non ricominciare | f2-11-correggi-non-ricominciare | da programmare |
+| lun 28/12 | 15:30 | 3.9 Cosa non incollare nella chat | f3-09-cosa-non-incollare | da programmare |
+| mar 29/12 | 15:30 | 4.3 Il ciclo che fa un giro di troppo | da produrre | oggi lo slot è del 3D 10 switch; se 4.3 viene prodotto prima, lo prende lui (`posizione = "prima"`) |
+
+Gli ultimi 6 si programmano man mano che la coda si libera (piano Free: 10 post; un posto per ogni promemoria partito, il primo dom 13/12). Comandi: `python strumenti/buffer_pubblica.py --canale <id> --coda` per leggere la coda, poi `--prossimi N --invia`.
+Già usciti prima di questa coda: 3.1 (2/12), 3.4 (3/12), 3.5 (5/12), tutti con link TikTok registrato da Buffer.
+
 ## Concetti chiave sull'AI: copertura del piano (verifica del 2026-12-08)
 Richiesta di Daniele: controllare che la serie tratti anche i concetti di base sull'uso dell'AI (es. come strutturare un prompt).
 
@@ -195,7 +221,8 @@ Esito: la struttura del prompt e i limiti principali dell'AI sono coperti (filon
 - 3.9 Cosa non incollare nella chat: codice con credenziali del database e dati di persone, versione ripulita con segnaposto (anticipa 5.7).
 
 ## Da fare
-- Produrre 4.3 (annunciato dall'outro di 3.9) prima del suo slot.
+- Buffer: programmare 1.9, 2.9, 4.2, 2.10, 2.11, 3.9 (23-28/12) quando si liberano i posti, dal 13/12 (vedi "Uscite: coda Buffer").
+- Produrre 4.3 (annunciato dall'outro di 3.9) prima del suo slot: mar 29/12.
 - 1.8 (finestra di contesto): unico dei 7 episodi approvati ancora da produrre; richiede una prova con molti turni reali.
 - Scene `cards`, `textdiff`, `tree`, `note` in strumenti/render_chat.py (vedi sopra).
 - Ritmo "1 episodio AI ogni 3 giorni" in strumenti/pianifica.py: oggi gli episodi AI prodotti occupano i primi slot liberi di fila (`ai_adoption.posizione = "prima"`).

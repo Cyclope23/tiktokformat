@@ -3,6 +3,7 @@
 
 Uso (dalla cartella del progetto, sul PC):
   python strumenti/buffer_pubblica.py --canali              # elenca i canali e il loro id
+  python strumenti/buffer_pubblica.py --canale ID --coda    # post ancora programmati (sola lettura)
   python strumenti/buffer_pubblica.py --prossimi 3          # anteprima (nessun invio)
   python strumenti/buffer_pubblica.py --prossimi 3 --invia  # programma davvero
 
@@ -99,6 +100,37 @@ def elenca_canali(chiave):
     return 0
 
 
+CODA = """query($i: PostsInput!, $c: String){ posts(input:$i, first:50, after:$c){
+  pageInfo { hasNextPage endCursor }
+  edges { node { status dueAt schedulingType text } } } }"""
+
+
+def leggi_coda(chiave, canale):
+    """Sola lettura: elenca i post ancora programmati sul canale (piano Free: massimo 10)."""
+    r = gql(chiave, "{ account { organizations { id } } }")
+    if r.get("errors") or not r.get("data"):
+        print("Errore:", r.get("errors")); return 1
+    org = r["data"]["account"]["organizations"][0]["id"]
+    post, cursore = [], None
+    while True:
+        r = gql(chiave, CODA, {"i": {"organizationId": org, "filter": {
+            "channelIds": [canale], "status": ["scheduled"]}}, "c": cursore})
+        if r.get("errors") or not r.get("data"):
+            print("Errore coda:", r.get("errors")); return 1
+        pagina = r["data"]["posts"]
+        post += [e["node"] for e in pagina["edges"]]
+        if not pagina["pageInfo"]["hasNextPage"]:
+            break
+        cursore = pagina["pageInfo"]["endCursor"]
+    post.sort(key=lambda n: n.get("dueAt") or "")
+    print(f"{len(post)} post programmati")
+    for n in post:
+        quando = datetime.fromisoformat(n["dueAt"].replace("Z", "+00:00")).astimezone(TZ)
+        riga = (n.get("text") or "").splitlines()[0][:70] if n.get("text") else ""
+        print(f'{quando:%a %d/%m/%Y %H:%M}  {n["schedulingType"]:12} {riga}')
+    return 0
+
+
 def episodi_pronti(args):
     righe = list(csv.DictReader((ROOT / "piano-editoriale/calendario.csv").open(encoding="utf-8")))
     ora = datetime.now(TZ)
@@ -137,6 +169,7 @@ def main():
     a.add_argument("--episodio")
     a.add_argument("--prossimi", type=int, default=1)
     a.add_argument("--canali", action="store_true")
+    a.add_argument("--coda", action="store_true", help="elenca i post ancora programmati sul canale (sola lettura)")
     a.add_argument("--modo", choices=["notification", "automatic"], default="notification",
                    help="notification = promemoria sul telefono (serve per la musica); automatic = Buffer pubblica da solo")
     a.add_argument("--escludi", action="append", default=[], help="episodio gia' programmato da saltare (ripetibile)")
@@ -148,6 +181,8 @@ def main():
         return elenca_canali(chiave)
     if not args.canale:
         print("Manca il canale: usa --canale ID (vedi --canali) o BUFFER_CANALE."); return 2
+    if args.coda:
+        return leggi_coda(chiave, args.canale)
 
     lista = episodi_pronti(args)
     if not lista:
